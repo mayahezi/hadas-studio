@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>תיק הפרויקט</title>
+<meta name="theme-color" content="#F6F3EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<style>
+body{padding-bottom:40px}
+.hero{padding:28px 18px 8px;max-width:760px;margin:0 auto}
+.hero .studio{color:var(--accent);font-weight:500;font-size:14px;letter-spacing:.3px}
+.hero h1{font-size:28px;margin:6px 0 4px;letter-spacing:-.3px}
+.ring{display:flex;align-items:center;gap:16px}
+.ring .pct{font-size:34px;font-weight:700;color:var(--accent)}
+.stage{cursor:default}
+.fbbtns{display:flex;gap:6px;margin-top:8px}
+.fbbtns button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 4px;font-size:13px;cursor:pointer}
+.fbbtns button.on.approve{background:var(--green);color:#fff;border-color:var(--green)}
+.fbbtns button.on.reject{background:var(--red);color:#fff;border-color:var(--red)}
+.item{cursor:default}
+.item .ph{cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
+</style>
+</head>
+<body>
+<div id="app"><div class="empty">טוען…</div></div>
+<script>
+const CFG=window.STUDIO_CONFIG||{};
+const T=new URLSearchParams(location.search).get('t')||'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v??'').replace(/[^\d.]/g,''));return isNaN(n)?0:n;};
+const money=v=>num(v)?'₪'+num(v).toLocaleString('he-IL'):'';
+const fmtDate=ds=>ds?new Date(ds+'T00:00:00').toLocaleDateString('he-IL',{day:'numeric',month:'long'}):'';
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+async function rpc(fn,body){const r=await fetch(`${CFG.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'apikey':CFG.anonKey,'Authorization':'Bearer '+CFG.anonKey,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json();}
+let D;
+async function load(){
+  if(!T||!CFG.url){return fail();}
+  try{D=await rpc('get_portal',{t:T});}catch(e){return fail('אין חיבור כרגע. נסו לרענן בעוד רגע.');}
+  if(!D)return fail();render();}
+function fail(msg){document.getElementById('app').innerHTML=`<div class="empty"><b>התיק לא זמין</b>${esc(msg||'ייתכן שהקישור הוחלף או בוטל. אפשר לבקש קישור חדש מהמעצבת.')}</div>`;}
+function lastFb(id){const L=(D.feedback||[]).filter(f=>f.item_id===id&&f.kind!=='comment');return L.length?L[L.length-1].kind:'';}
+function render(){
+  const s=D.sections||{};document.title=D.name+' · תיק הפרויקט';
+  const st=D.stages||[],done=st.filter(x=>x.done).length,pct=st.length?Math.round(done/st.length*100):0,next=st.find(x=>!x.done);
+  let h=`<div class="hero"><div class="studio">${esc(D.studio||'')}</div><h1>${esc(D.name)}</h1>${D.client?`<div class="muted">${esc(D.client)}</div>`:''}</div><main>`;
+  if(s.progress&&st.length){
+    h+=`<div class="card"><div class="ring"><div class="pct">${pct}%</div><div class="grow"><div class="title">${next?'עכשיו: '+esc(next.title):'הפרויקט הושלם 🎉'}</div>${next&&next.date?`<div class="small muted">יעד: ${fmtDate(next.date)}</div>`:''}</div></div><div class="progress"><i style="width:${pct}%"></i></div></div>`;
+    h+=`<h2 class="sec">שלבי הפרויקט</h2><div class="tl">`;let ph='';
+    for(const x of st){if(x.phase!==ph){h+=`<div class="phase">${esc(x.phase)}</div>`;ph=x.phase;}
+      h+=`<div class="stage ${x.done?'done':''} ${next&&next.title===x.title&&!x.done?'next':''}"><div class="mark">${x.done?'✓':''}</div><div class="st">${esc(x.title)}</div>${x.date?`<div class="meta"><span class="pill gray">${fmtDate(x.date)}</span></div>`:''}</div>`;}
+    h+=`</div>`;}
+  if(s.items&&(D.items||[]).length){
+    h+=`<h2 class="sec">הפריטים שלכם <span class="count">${D.items.length}</span></h2><p class="small muted" style="margin:-4px 2px 10px">אפשר לאשר כל פריט או לכתוב הערה. המעצבת תראה את זה מיד.</p><div class="grid">`;
+    for(const i of D.items){const img=(i.imgs||[]).find(x=>x.img),fb=lastFb(i.id);
+      h+=`<div class="item"><div class="ph" ${img?`style="background-image:url('${esc(img.url)}')" onclick="viewImg('${esc(img.url)}')"`:''}>${img?'':'◻︎'}</div><div class="bd"><div class="nm">${esc(i.title)}</div>
+        <div class="small muted ell">${esc(i.cat)}${i.price?' · '+money(i.price)+(num(i.qty)>1?' × '+num(i.qty):''):''}</div>
+        <div class="row small mt3"><span class="pill ${i.status==='הגיע'?'green':i.status==='הוזמן'?'amber':'gray'}">${esc(i.status)}</span>${safeUrl(i.link)?`<a href="${esc(safeUrl(i.link))}" target="_blank" rel="noopener">לאתר ↗</a>`:''}</div>
+        ${i.notes?`<div class="small muted mt6 clamp">${esc(i.notes)}</div>`:''}
+        <div class="fbbtns"><button class="approve ${fb==='approve'?'on':''}" onclick="send('${i.id}','approve')">✓ מאשר/ת</button><button class="reject ${fb==='reject'?'on':''}" onclick="send('${i.id}','reject')">✕ פחות</button><button onclick="comment('${i.id}')">💬</button></div></div></div>`;}
+    h+=`</div>`;}
+  if(s.docs&&(D.docs||[]).length){h+=`<h2 class="sec">תוכניות ומסמכים</h2>`;
+    for(const d of D.docs)h+=`<a class="card row" style="text-decoration:none;color:inherit" href="${esc(d.file.url)}" target="_blank" rel="noopener"><div class="docic" ${d.file.img?`style="background-image:url('${esc(d.file.url)}')"`:''}>${d.file.img?'':'📄'}</div><div class="grow"><div class="ell">${esc(d.title)}</div><div class="small muted">${new Date(d.at).toLocaleDateString('he-IL')}</div></div><span class="muted">↗</span></a>`;}
+  if(s.meetings&&(D.meetings||[]).length){h+=`<h2 class="sec">סיכומי פגישות</h2>`;
+    for(const m of D.meetings)h+=`<div class="card"><div class="title">${esc(m.title||m.type)}</div><div class="small muted">${esc(m.type)} · ${fmtDate(m.date)}</div>${m.summary?`<div class="mt8 pre">${esc(m.summary)}</div>`:''}${m.decisions?`<div class="mt8"><b>סוכם:</b><div class="pre">${esc(m.decisions)}</div></div>`:''}
+      ${(m.imgs||[]).length?`<div class="thumbs mt8">${m.imgs.filter(x=>x.img).map(x=>`<div class="t" style="background-image:url('${esc(x.url)}')" onclick="viewImg('${esc(x.url)}')"></div>`).join('')}</div>`:''}</div>`;}
+  if(s.payments&&(D.payments||[]).length){const tot=D.payments.reduce((a,x)=>a+num(x.amount),0),paid=D.payments.filter(x=>x.status==='שולם').reduce((a,x)=>a+num(x.amount),0);
+    h+=`<h2 class="sec">תשלומים</h2><div class="card"><div class="row"><div class="grow"><div class="small muted">שולם</div><div class="title">${money(paid)||'₪0'}</div></div><div class="grow"><div class="small muted">יתרה</div><div class="title">${money(tot-paid)||'₪0'}</div></div></div><div class="progress"><i style="width:${tot?Math.round(paid/tot*100):0}%;background:var(--green)"></i></div></div>`;
+    for(const x of D.payments)h+=`<div class="card row"><div class="grow"><div>${esc(x.label)}</div>${x.stage?`<div class="small muted">בסיום: ${esc(x.stage)}</div>`:''}</div><div class="title">${money(x.amount)}</div><span class="pill ${x.status==='שולם'?'green':'gray'}">${x.status==='שולם'?'שולם ✓':'טרם'}</span></div>`;}
+  if(D.studioPhone)h+=`<div class="actions"><a class="btn block" target="_blank" href="https://wa.me/${esc(String(D.studioPhone).replace(/\D/g,'').replace(/^0/,'972'))}?text=${encodeURIComponent('היי, לגבי '+D.name+': ')}">שליחת הודעה למעצבת</a></div>`;
+  h+=`<footer>עודכן ${new Date(D.updated).toLocaleDateString('he-IL')}</footer></main>`;
+  document.getElementById('app').innerHTML=h;}
+async function send(id,kind,c){try{const ok=await rpc('portal_feedback',{t:T,item:id,k:kind,c:c||''});if(!ok)throw 0;
+  D.feedback=(D.feedback||[]).concat([{item_id:id,kind,comment:c||''}]);render();toast(kind==='comment'?'ההערה נשלחה':'נשמר, תודה!');}catch(e){toast('לא נשלח. נסו שוב');}}
+function comment(id){const c=prompt('הערה על הפריט:');if(c&&c.trim())send(id,'comment',c.trim());}
+function toast(t){const e=document.createElement('div');e.className='toast';e.style.bottom='24px';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2000);}
+function viewImg(u){const v=document.createElement('div');v.className='viewer';v.innerHTML=`<img src="${u}">`;v.onclick=()=>v.remove();document.body.appendChild(v);}
+load();
+</script>
+</body>
+</html>

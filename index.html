@@ -12,487 +12,564 @@
 <meta name="apple-mobile-web-app-title" content="הסטודיו">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#F6F3EE; --card:#FFFFFF; --ink:#2B2925; --muted:#8A847A; --line:#E7E1D8;
-  --accent:#8C6E54; --accent-soft:#EFE7DE; --red:#B5483B; --red-soft:#F6E3DF;
-  --amber:#B7832F; --amber-soft:#F7EDD9; --green:#5E7F5A; --green-soft:#E5EEE2;
-  --r:16px; --safe-b:env(safe-area-inset-bottom,0px);
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16px}
-body{padding-bottom:calc(84px + var(--safe-b))}
-button,input,select,textarea{font:inherit;color:inherit}
-a{color:var(--accent)}
-header.top{position:sticky;top:0;z-index:5;background:rgba(246,243,238,.94);backdrop-filter:blur(8px);padding:14px 18px 10px;display:flex;align-items:center;gap:10px}
-header.top h1{font-size:22px;font-weight:700;margin:0;flex:1;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-header.top .brand{font-weight:700;font-size:22px;flex:1}
-header.top .brand span{color:var(--accent)}
-.iconbtn{border:0;background:var(--card);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px;box-shadow:0 1px 0 var(--line);cursor:pointer}
-main{padding:4px 16px 20px;max-width:760px;margin:0 auto}
-.sub{color:var(--muted);font-size:14px;margin:0 2px 14px}
-.card{background:var(--card);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 0 var(--line)}
-.card.tap{cursor:pointer}
-.row{display:flex;align-items:center;gap:10px}
-.grow{flex:1;min-width:0}
-.muted{color:var(--muted)}
-.small{font-size:13px}
-.title{font-weight:500;font-size:17px}
-.pill{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
-.pill.red{background:var(--red-soft);color:var(--red)}
-.pill.amber{background:var(--amber-soft);color:var(--amber)}
-.pill.green{background:var(--green-soft);color:var(--green)}
-.pill.gray{background:#EEEBE6;color:var(--muted)}
-.dot{width:12px;height:12px;border-radius:50%;flex:none}
-.progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
-.progress>i{display:block;height:100%;background:var(--accent);border-radius:6px}
-h2.sec{font-size:15px;font-weight:700;margin:22px 2px 10px;display:flex;align-items:center;gap:8px}
-h2.sec .count{font-weight:400;color:var(--muted)}
-.empty{text-align:center;color:var(--muted);padding:40px 20px;line-height:1.7}
-.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
-/* bottom nav */
-nav.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 10px calc(8px + var(--safe-b));z-index:10}
-nav.bottom button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--muted);padding:4px 16px;cursor:pointer}
-nav.bottom button .ic{font-size:21px;line-height:1}
-nav.bottom button.on{color:var(--accent);font-weight:500}
-nav.bottom .plus{background:var(--accent);color:#fff;border-radius:16px;width:54px;height:44px;justify-content:center;font-size:26px;padding:0}
-/* tabs */
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{border:0;background:var(--card);padding:8px 14px;border-radius:99px;white-space:nowrap;font-size:14px;color:var(--muted);box-shadow:0 1px 0 var(--line);cursor:pointer}
-.tabs button.on{background:var(--ink);color:#fff}
-/* timeline */
-.tl{position:relative;padding-right:26px}
-.tl:before{content:"";position:absolute;right:9px;top:14px;bottom:14px;width:2px;background:var(--line)}
-.stage{position:relative;background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 0 var(--line);cursor:pointer}
-.stage .mark{position:absolute;right:-26px;top:14px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font-size:12px;color:#fff;cursor:pointer}
-.stage.done .mark{background:var(--green);border-color:var(--green)}
-.stage.next .mark{border-color:var(--accent);background:var(--accent-soft)}
-.stage.done .st{color:var(--muted);text-decoration:line-through;text-decoration-color:#c9c2b7}
-.stage.next{outline:2px solid var(--accent-soft)}
-.stage .st{font-weight:500}
-.stage .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.reorder{display:flex;flex-direction:column;gap:2px}
-.reorder button{border:0;background:var(--bg);border-radius:8px;width:30px;height:24px;cursor:pointer;font-size:12px}
-/* items grid */
-.filters{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
-.filters button{border:1px solid var(--line);background:transparent;border-radius:99px;padding:5px 12px;font-size:13px;white-space:nowrap;cursor:pointer;color:var(--muted)}
-.filters button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.item{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 1px 0 var(--line);cursor:pointer;display:flex;flex-direction:column}
-.item .ph{aspect-ratio:1/1;background:var(--accent-soft) center/cover no-repeat;display:grid;place-items:center;font-size:30px;color:var(--accent)}
-.item .bd{padding:8px 10px 10px}
-.item .nm{font-weight:500;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* forms / sheet */
-.sheet-bg{position:fixed;inset:0;background:rgba(30,26,20,.35);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
-.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:8px 18px calc(18px + var(--safe-b));animation:up .2s ease-out}
-.sheet .grab{width:40px;height:5px;background:var(--line);border-radius:4px;margin:4px auto 12px}
-.sheet h3{margin:0 0 14px;font-size:19px}
-@keyframes up{from{transform:translateY(40px);opacity:.4}}
-@keyframes fade{from{opacity:0}}
-label.f{display:block;margin-bottom:12px}
-label.f>span{display:block;font-size:13px;color:var(--muted);margin:0 2px 5px}
-.in{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;outline:none}
-.in:focus{border-color:var(--accent)}
-textarea.in{min-height:80px;resize:vertical}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:500;cursor:pointer;background:var(--accent);color:#fff}
-.btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--line)}
-.btn.danger{background:transparent;color:var(--red)}
-.btn.block{width:100%}
-.btn.sm{padding:8px 12px;font-size:14px}
-.actions{display:flex;gap:8px;margin-top:16px}
-.actions .btn{flex:1}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 12px;font-size:14px;cursor:pointer}
-.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.thumbs{display:flex;gap:8px;flex-wrap:wrap}
-.thumbs .t{width:74px;height:74px;border-radius:10px;background:#ddd center/cover;position:relative}
-.thumbs .t button{position:absolute;top:-6px;left:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:12px;cursor:pointer}
-.addph{width:74px;height:74px;border-radius:10px;border:1.5px dashed var(--accent);display:grid;place-items:center;color:var(--accent);font-size:26px;cursor:pointer;background:transparent}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
-.kv dt{color:var(--muted)}
-.kv dd{margin:0;word-break:break-word}
-.money{font-variant-numeric:tabular-nums}
-.prio-card{border-right:4px solid var(--accent)}
-.prio-card.p1{border-right-color:var(--red)}
-.prio-card.p2{border-right-color:var(--amber)}
-.prio-card.p3{border-right-color:var(--line)}
-.toast{position:fixed;bottom:calc(96px + var(--safe-b));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;z-index:99;animation:fade .2s}
-.colors{display:flex;gap:8px;flex-wrap:wrap}
-.colors button{width:30px;height:30px;border-radius:50%;border:3px solid transparent;cursor:pointer}
-.colors button.on{border-color:var(--ink)}
-.linkbtn{border:0;background:none;color:var(--accent);padding:0;cursor:pointer;font-size:14px}
-.viewer{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:80;display:grid;place-items:center}
-.viewer img{max-width:96vw;max-height:90vh;border-radius:8px}
-</style>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head>
 <body>
 <div id="app"></div>
 <nav class="bottom" id="nav"></nav>
 
 <script>
-/* ============ storage (IndexedDB: state + files) ============ */
-const DB_NAME='hadas-studio', DB_VER=1;
-let db;
-function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB_NAME,DB_VER);
-  r.onupgradeneeded=()=>{const d=r.result; if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv'); if(!d.objectStoreNames.contains('files'))d.createObjectStore('files');};
-  r.onsuccess=()=>res(db=r.result); r.onerror=()=>rej(r.error);});}
-function idb(store,mode,fn){return new Promise((res,rej)=>{const tx=db.transaction(store,mode);const s=tx.objectStore(store);const r=fn(s);tx.oncomplete=()=>res(r&&r.result);tx.onerror=()=>rej(tx.error);});}
-const kvGet=k=>idb('kv','readonly',s=>s.get(k));
-const kvSet=(k,v)=>idb('kv','readwrite',s=>s.put(v,k));
-const fileGet=k=>idb('files','readonly',s=>s.get(k));
-const fileSet=(k,v)=>idb('files','readwrite',s=>s.put(v,k));
-const fileDel=k=>idb('files','readwrite',s=>s.delete(k));
-const fileKeys=()=>idb('files','readonly',s=>s.getAllKeys());
+/* =================================================================
+   הסטודיו – ניהול פרויקטים למעצבת פנים
+   Storage adapters: Local (IndexedDB, phone only) or Cloud (Supabase)
+   ================================================================= */
+const CFG=window.STUDIO_CONFIG||{};
+const CLOUD=!!(CFG.url&&CFG.anonKey&&window.supabase);
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/-/g,'').slice(0,16);
+const token=()=>{const a=new Uint8Array(18);crypto.getRandomValues(a);return btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');};
 
-/* ============ model ============ */
-const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
-const DEFAULT_STAGES=['פגישת היכרות ובריף','מדידות וצילום הנכס','תוכנית העמדה','סקיצה / קונספט','הצגת קונספט ללקוח','יום רכישות','בחירת חומרים וצבעים','סט תוכניות עבודה','הצעות מחיר מספקים','ליווי ביצוע ופיקוח','מסירה וסטיילינג'];
+/* ---------- IndexedDB (local files + cache) ---------- */
+let idbH;
+function openIDB(){return new Promise((res,rej)=>{const r=indexedDB.open('hadas-studio',1);
+  r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv');if(!d.objectStoreNames.contains('files'))d.createObjectStore('files');};
+  r.onsuccess=()=>res(idbH=r.result);r.onerror=()=>rej(r.error);});}
+function idb(store,mode,fn){return new Promise((res,rej)=>{const tx=idbH.transaction(store,mode);const r=fn(tx.objectStore(store));tx.oncomplete=()=>res(r&&r.result);tx.onerror=()=>rej(tx.error);});}
+const kvGet=k=>idb('kv','readonly',s=>s.get(k)), kvSet=(k,v)=>idb('kv','readwrite',s=>s.put(v,k));
+const lfGet=k=>idb('files','readonly',s=>s.get(k)), lfSet=(k,v)=>idb('files','readwrite',s=>s.put(v,k)), lfDel=k=>idb('files','readwrite',s=>s.delete(k));
+
+/* ---------- adapters ---------- */
+const Local={
+  name:'local',
+  async init(){return true;},
+  async loadAll(){const st=await kvGet('state');return st||{projects:[],studio:{}};},
+  async saveAll(){await kvSet('state',{projects:S.projects,studio:S.studio});},
+  async saveProject(){return this.saveAll();},
+  async saveStudio(){return this.saveAll();},
+  async deleteProject(p){for(const r of allRefs(p))await this.deleteFile(r);await this.saveAll();},
+  async upload(blob,name,priv){const id=uid();await lfSet(id,blob);return{id,b:'local',path:id,name,type:blob.type};},
+  async url(r){const b=await lfGet(r.path);return b?URL.createObjectURL(b):'';},
+  async deleteFile(r){if(r&&r.b==='local')await lfDel(r.path);},
+  async feedback(){return[];},
+};
+let sb,userId;
+const Cloud={
+  name:'cloud',
+  async init(){sb=supabase.createClient(CFG.url,CFG.anonKey,{auth:{persistSession:true,autoRefreshToken:true}});
+    const {data}=await sb.auth.getSession();userId=data.session&&data.session.user.id;return !!userId;},
+  async loadAll(){
+    const [pr,st]=await Promise.all([sb.from('projects').select('id,data,updated_at'),sb.from('studio').select('data').maybeSingle()]);
+    if(pr.error)throw pr.error;
+    return{projects:pr.data.map(r=>r.data).sort((a,b)=>(b.created||0)-(a.created||0)),studio:(st.data&&st.data.data)||{}};},
+  async saveProject(p){const on=p.share&&p.share.on;
+    const {error}=await sb.from('projects').upsert({id:p.id,owner:userId,data:p,portal:on?buildPortal(p):null,share_token:on?p.share.token:null,updated_at:new Date().toISOString()});
+    if(error)throw error;},
+  async saveStudio(){const {error}=await sb.from('studio').upsert({owner:userId,data:S.studio,updated_at:new Date().toISOString()});if(error)throw error;},
+  async deleteProject(p){const refs=allRefs(p);const {error}=await sb.from('projects').delete().eq('id',p.id);if(error)throw error;
+    for(const b of ['media','docs']){const paths=refs.filter(r=>r.b===b).map(r=>r.path);if(paths.length)await sb.storage.from(b).remove(paths);}},
+  async upload(blob,name,priv){const b=priv?'docs':'media';const ext=(name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'bin';
+    const path=`${userId}/${uid()}${uid()}.${ext}`;
+    const {error}=await sb.storage.from(b).upload(path,blob,{contentType:blob.type||'application/octet-stream',cacheControl:'31536000'});
+    if(error)throw error;return{id:uid(),b,path,name,type:blob.type};},
+  pub(r){return `${CFG.url}/storage/v1/object/public/media/${r.path}`;},
+  async url(r){if(r.b==='media')return this.pub(r);const {data}=await sb.storage.from('docs').createSignedUrl(r.path,3600);return data?data.signedUrl:'';},
+  async deleteFile(r){if(r&&(r.b==='media'||r.b==='docs'))await sb.storage.from(r.b).remove([r.path]);},
+  async feedback(){const {data}=await sb.from('feedback').select('*').order('created_at');return data||[];},
+};
+const DB=CLOUD?Cloud:Local;
+
+/* ---------- model ---------- */
+const PLAN_STAGES=['פגישת היכרות ובריף','מדידות וצילום הנכס','תוכנית העמדה','סקיצה / קונספט','הצגת קונספט ללקוח','יום רכישות','בחירת חומרים וצבעים','סט תוכניות עבודה','הצעות מחיר מספקים'];
+const BUILD_STAGES=['הריסה','תשתיות (חשמל ואינסטלציה)','ריצוף וחיפויים','נגרות ומטבח','צבע','התקנות','מסירה וסטיילינג'];
 const ITEM_CATS=['רהיטים','חומרים','צבעים','תאורה','אביזרים','הצעת מחיר','השראה','אחר'];
 const ITEM_STATUS=['רעיון','נבחר','הוזמן','הגיע'];
 const PAY_STATUS=['עתידי','לבקש','נשלחה בקשה','שולם'];
+const MEET_TYPES=['פגישה','ביקור באתר','שיחה'];
 const COLORS=['#8C6E54','#5E7F5A','#4F6D8A','#B7832F','#9B5B6E','#6E6A8C','#3F7F7A','#A0583A'];
-let S={projects:[],settings:{}};
-let saveT;
-function save(){clearTimeout(saveT);saveT=setTimeout(()=>kvSet('state',S),150);}
-function newProject(name,client){return{id:uid(),name,color:COLORS[S.projects.length%COLORS.length],created:Date.now(),archived:false,
-  client:{name:client||'',phone:'',email:'',address:'',details:'',fee:'',contract:null},
-  stages:DEFAULT_STAGES.map(t=>({id:uid(),title:t,date:'',done:false,notes:''})),
-  payments:[],items:[],notes:''};}
+let S={projects:[],studio:{}};
 const P=id=>S.projects.find(p=>p.id===id);
+function mkStage(t,phase){return{id:uid(),title:t,phase,date:'',done:false,notes:'',hidden:false};}
+function newProject(name,client,withBuild){return{id:uid(),name,color:COLORS[S.projects.length%COLORS.length],created:Date.now(),archived:false,
+  client:{name:client||'',phone:'',email:'',address:'',details:'',fee:'',budget:'',contract:null},
+  stages:[...PLAN_STAGES.map(t=>mkStage(t,'תכנון')),...(withBuild?BUILD_STAGES.map(t=>mkStage(t,'ביצוע')):[])],
+  payments:[],items:[],tasks:[],meetings:[],docs:[],notes:'',
+  share:{on:false,token:'',progress:true,items:true,prices:false,meetings:true,docs:true,payments:false},seenFb:0};}
+function fix(p){p.tasks=p.tasks||[];p.meetings=p.meetings||[];p.docs=p.docs||[];p.items=p.items||[];p.payments=p.payments||[];
+  p.share=Object.assign({on:false,token:'',progress:true,items:true,prices:false,meetings:true,docs:true,payments:false},p.share||{});p.seenFb=p.seenFb||0;
+  p.client.budget=p.client.budget||'';p.stages.forEach(s=>{s.phase=s.phase||'תכנון';});return p;}
+function allRefs(p){const r=[];p.items.forEach(i=>r.push(...i.imgs));p.meetings.forEach(m=>r.push(...m.imgs));p.docs.forEach(d=>r.push(d.file));if(p.client.contract)r.push(p.client.contract);return r.filter(Boolean);}
 
-/* ============ helpers ============ */
+/* ---------- save queue (debounced, retried) ---------- */
+const dirty=new Set();let flushT,studioDirty=false;
+function save(pid){if(pid)dirty.add(pid);cacheLocal();clearTimeout(flushT);flushT=setTimeout(flush,600);}
+function saveStudio(){studioDirty=true;cacheLocal();clearTimeout(flushT);flushT=setTimeout(flush,600);}
+async function cacheLocal(){try{await kvSet('cache',{projects:S.projects,studio:S.studio,dirty:[...dirty],studioDirty});}catch(e){}}
+let syncState='ok';
+async function flush(){
+  if(!CLOUD){await Local.saveAll();dirty.clear();studioDirty=false;return;}
+  try{for(const id of [...dirty]){const p=P(id);if(p)await DB.saveProject(p);dirty.delete(id);}
+    if(studioDirty){await DB.saveStudio();studioDirty=false;}setSync('ok');}
+  catch(e){console.warn(e);setSync('err');setTimeout(flush,15000);}
+  cacheLocal();
+}
+function setSync(s){syncState=s;const e=document.getElementById('sync');if(e)e.className='sync '+s;}
+window.addEventListener('online',()=>flush());
+
+/* ---------- helpers ---------- */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d;};
 const daysTo=ds=>ds?Math.round((new Date(ds+'T00:00:00')-today())/864e5):null;
-const fmtDate=ds=>{if(!ds)return'';const d=new Date(ds+'T00:00:00');return d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'2-digit'});};
+const fmtDate=ds=>ds?new Date(ds+'T00:00:00').toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'2-digit'}):'';
+const isoToday=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);};
 function relDays(n){if(n===null)return'';if(n===0)return'היום';if(n===1)return'מחר';if(n===-1)return'אתמול';return n>0?`בעוד ${n} ימים`:`באיחור ${-n} ימים`;}
-const money=v=>{const n=parseFloat(String(v).replace(/[^\d.]/g,''));return isNaN(n)?'':'₪'+n.toLocaleString('he-IL');};
-const num=v=>{const n=parseFloat(String(v).replace(/[^\d.]/g,''));return isNaN(n)?0:n;};
-function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1900);}
-const urlCache={};
-async function fileURL(id){if(!id)return'';if(urlCache[id])return urlCache[id];const b=await fileGet(id);if(!b)return'';return urlCache[id]=URL.createObjectURL(b);}
-async function hydrateImgs(root=document){for(const el of root.querySelectorAll('[data-img]')){const u=await fileURL(el.dataset.img);if(u){el.style.backgroundImage=`url("${u}")`;el.textContent='';}}}
-function compress(file,max=1400){return new Promise(res=>{if(!file.type.startsWith('image/'))return res(file);const img=new Image();img.onload=()=>{let{width:w,height:h}=img;const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);c.toBlob(b=>res(b||file),'image/jpeg',.82);URL.revokeObjectURL(img.src);};img.onerror=()=>res(file);img.src=URL.createObjectURL(file);});}
+const num=v=>{const n=parseFloat(String(v??'').replace(/[^\d.]/g,''));return isNaN(n)?0:n;};
+const money=v=>{const n=num(v);return n||String(v).trim()==='0'?'₪'+n.toLocaleString('he-IL'):'';};
+const dueCls=(d,done)=>done||d===null?'gray':d<0?'red':d<=7?'amber':'gray';
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200);}
+const REF={};const urlCache={};
+const imgAttr=r=>{if(!r)return'';REF[r.id]=r;if(CLOUD&&r.b==='media'&&isImg(r))return `style="background-image:url('${Cloud.pub(r)}')"`;return `data-img="${r.id}"`;};
+const isImg=r=>r&&(r.type||'').startsWith('image/');
+async function refURL(r){if(!r)return'';if(r.b==='media'&&CLOUD)return Cloud.pub(r);if(urlCache[r.id])return urlCache[r.id];const u=await DB.url(r);if(r.b==='local')urlCache[r.id]=u;return u;}
+async function hydrateImgs(root=document){for(const el of root.querySelectorAll('[data-img]')){const r=REF[el.dataset.img];if(!r||!isImg(r))continue;const u=await refURL(r);if(u){el.style.backgroundImage=`url("${u}")`;el.textContent='';}}}
+function compress(file,max=1600){return new Promise(res=>{if(!file.type.startsWith('image/')||file.type==='image/gif')return res(file);const img=new Image();img.onload=()=>{let{width:w,height:h}=img;const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);c.toBlob(b=>res(b||file),'image/jpeg',.82);URL.revokeObjectURL(img.src);};img.onerror=()=>res(file);img.src=URL.createObjectURL(file);});}
 function pickFiles(accept,multiple){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept;i.multiple=!!multiple;i.onchange=()=>res([...i.files]);i.click();});}
+async function uploadFiles(files,priv){const out=[];for(const f of files){try{const b=await compress(f);const nm=b===f?f.name:f.name.replace(/\.\w+$/,'')+'.jpg';out.push(await DB.upload(b,nm,priv));}catch(e){console.warn(e);toast('העלאה נכשלה: '+f.name);}}return out;}
+async function openRef(r){const w=window.open('','_blank');const u=await refURL(r);if(w)w.location=u;else location.href=u;}
 
-/* ============ priority engine ============ */
-function nextStage(p){return p.stages.find(s=>!s.done);}
+/* ---------- priority engine ---------- */
+let FB=[];
+const nextStage=p=>p.stages.find(s=>!s.done);
 function computeTasks(){
-  const tasks=[];
+  const out=[];
   for(const p of S.projects.filter(p=>!p.archived)){
     const ns=nextStage(p);
-    p.stages.forEach((s,i)=>{
-      if(s.done)return;
-      const d=daysTo(s.date);
-      const isNext=ns&&ns.id===s.id;
-      if(!isNext&&(d===null||d>14))return;
+    for(const s of p.stages){if(s.done)continue;const d=daysTo(s.date),isNext=ns&&ns.id===s.id;
+      if(!isNext&&(d===null||d>14))continue;
       let level,why;
-      if(d!==null&&d<0){level=1;why='עבר התאריך';}
-      else if(d!==null&&d<=7){level=1;why='התאריך מתקרב';}
-      else if(d!==null&&d<=21){level=2;why='בשבועות הקרובים';}
-      else {level=3;why=d===null?'אין תאריך עדיין':'יש עוד זמן';}
-      const pays=p.payments.filter(x=>x.stageId===s.id&&x.status!=='שולם');
-      tasks.push({p,kind:'stage',s,level,why,d,isNext,pays,sort:d===null?999:d});
-    });
-    for(const pay of p.payments){
-      const st=p.stages.find(s=>s.id===pay.stageId);
-      if(pay.status==='לבקש'||(pay.status==='עתידי'&&st&&st.done)){
-        tasks.push({p,kind:'pay',pay,st,level:1,why:'השלב הסתיים – לבקש תשלום',d:null,sort:-500});
-      } else if(pay.status==='נשלחה בקשה'){
-        tasks.push({p,kind:'pay',pay,st,level:2,why:'ממתינה לתשלום',d:null,sort:500});
-      }
-    }
+      if(d!==null&&d<0){level=1;why='עבר התאריך';}else if(d!==null&&d<=7){level=1;why='התאריך מתקרב';}
+      else if(d!==null&&d<=21){level=2;why='בשבועות הקרובים';}else{level=3;why=d===null?'אין תאריך עדיין':'יש עוד זמן';}
+      out.push({p,kind:'stage',s,level,why,d,isNext,pays:p.payments.filter(x=>x.stageId===s.id&&x.status!=='שולם'),sort:d===null?999:d});}
+    for(const t of p.tasks){if(t.done)continue;const d=daysTo(t.due);
+      const level=d!==null&&d<=3?1:d!==null&&d<=14?2:3;out.push({p,kind:'task',t,level,d,why:d===null?'משימה פתוחה':d<0?'עבר התאריך':'משימה',sort:d===null?998:d});}
+    for(const pay of p.payments){const st=p.stages.find(s=>s.id===pay.stageId);
+      if(pay.status==='לבקש'||(pay.status==='עתידי'&&st&&st.done))out.push({p,kind:'pay',pay,st,level:1,why:'השלב הסתיים – לבקש תשלום',sort:-500});
+      else if(pay.status==='נשלחה בקשה')out.push({p,kind:'pay',pay,st,level:2,why:'ממתינה לתשלום',sort:500});}
+    const fresh=FB.filter(f=>f.project_id===p.id&&f.id>p.seenFb);
+    if(fresh.length)out.push({p,kind:'fb',n:fresh.length,level:2,why:'הלקוח הגיב בתיק',sort:-100});
   }
-  tasks.sort((a,b)=>a.level-b.level||a.sort-b.sort);
-  return tasks;
+  return out.sort((a,b)=>a.level-b.level||a.sort-b.sort);
 }
 
-/* ============ router ============ */
+/* ---------- router ---------- */
 let route={v:'prio'};
 function go(r){route=r;render();window.scrollTo(0,0);}
-window.addEventListener('popstate',()=>{if(route.v==='project')go({v:'projects'});});
-
-function navHTML(){const b=(v,ic,t)=>`<button class="${route.v===v||(v==='projects'&&route.v==='project')?'on':''}" onclick="go({v:'${v}'})"><span class="ic">${ic}</span>${t}</button>`;
-  return b('prio','◎','תעדוף')+`<button class="plus" onclick="addProjectSheet()" aria-label="פרויקט חדש">+</button>`+b('projects','▦','פרויקטים');}
-
+function navHTML(){const on=v=>route.v===v||(v==='projects'&&route.v==='project');
+  const b=(v,ic,t)=>`<button class="${on(v)?'on':''}" onclick="go({v:'${v}'})"><span class="ic">${ic}</span>${t}</button>`;
+  return b('prio','◎','תעדוף')+b('projects','▦','פרויקטים')+`<button class="plus" onclick="addProjectSheet()" aria-label="פרויקט חדש">+</button>`+b('suppliers','☏','ספקים')+b('settings','⚙︎','הגדרות');}
 function render(){
-  document.getElementById('nav').innerHTML=navHTML();
+  const nav=document.getElementById('nav');nav.style.display='';nav.innerHTML=navHTML();
   const app=document.getElementById('app');
-  if(route.v==='prio')app.innerHTML=viewPrio();
-  else if(route.v==='projects')app.innerHTML=viewProjects();
-  else if(route.v==='project')app.innerHTML=viewProject(P(route.id));
+  const v=route.v;
+  app.innerHTML=v==='prio'?viewPrio():v==='projects'?viewProjects():v==='project'?viewProject(P(route.id)):v==='suppliers'?viewSuppliers():viewSettings();
   hydrateImgs(app);
 }
+const syncDot=()=>CLOUD?`<span id="sync" class="sync ${syncState}" title="סנכרון"></span>`:'';
 
-/* ============ views ============ */
+/* ---------- views: priorities ---------- */
 function viewPrio(){
-  const t=computeTasks();
-  const hello=(()=>{const h=new Date().getHours();return h<12?'בוקר טוב':h<17?'צהריים טובים':'ערב טוב';})();
-  let h=`<header class="top"><div class="brand">הסטודיו<span>.</span></div><button class="iconbtn" onclick="settingsSheet()" aria-label="הגדרות">⚙︎</button></header><main>`;
+  const t=computeTasks(), hello=(h=>h<12?'בוקר טוב':h<17?'צהריים טובים':'ערב טוב')(new Date().getHours());
+  let h=`<header class="top"><div class="brand">${esc(S.studio.brand||'הסטודיו')}<span>.</span></div>${syncDot()}</header><main>`;
   h+=`<p class="sub">${hello} · ${new Date().toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})}</p>`;
-  if(!S.projects.filter(p=>!p.archived).length){
-    return h+`<div class="empty"><b>עוד אין פרויקטים</b>לחצי על + כדי לפתוח פרויקט ראשון.<br>כל פרויקט נפתח עם ציר זמן מוכן שאפשר לערוך.</div></main>`;
-  }
-  const groups=[[1,'עדיפות ראשונה','red'],[2,'עדיפות שנייה','amber'],[3,'אפשר לחכות','gray']];
-  for(const [lv,name,col] of groups){
-    const g=t.filter(x=>x.level===lv); if(!g.length)continue;
+  if(!S.projects.some(p=>!p.archived))return h+`<div class="empty"><b>עוד אין פרויקטים</b>לחצי על + כדי לפתוח פרויקט ראשון.<br>כל פרויקט נפתח עם ציר זמן מוכן שאפשר לערוך.</div></main>`;
+  for(const [lv,name,col] of [[1,'עדיפות ראשונה','red'],[2,'עדיפות שנייה','amber'],[3,'אפשר לחכות','gray']]){
+    const g=t.filter(x=>x.level===lv);if(!g.length)continue;
     h+=`<h2 class="sec"><span class="pill ${col}">${name}</span><span class="count">${g.length}</span></h2>`;
     for(const x of g){
-      if(x.kind==='stage'){
-        h+=`<div class="card tap prio-card p${lv}" onclick="go({v:'project',id:'${x.p.id}',tab:'timeline'})">
-          <div class="row"><span class="dot" style="background:${x.p.color}"></span><span class="small muted grow">${esc(x.p.name)}</span>${x.s.date?`<span class="pill ${x.d<0?'red':x.d<=7?'amber':'gray'}">${relDays(x.d)}</span>`:''}</div>
-          <div class="title" style="margin-top:6px">${esc(x.s.title)}</div>
-          <div class="small muted" style="margin-top:3px">${x.isNext?'השלב הבא · ':''}${x.why}${x.s.date?' · '+fmtDate(x.s.date):''}${x.pays.length?` · 💰 בסיום: ${x.pays.map(p=>esc(p.label)+(p.amount?' '+money(p.amount):'')).join(', ')}`:''}</div>
-        </div>`;
-      } else {
-        h+=`<div class="card tap prio-card p${lv}" onclick="go({v:'project',id:'${x.p.id}',tab:'payments'})">
-          <div class="row"><span class="dot" style="background:${x.p.color}"></span><span class="small muted grow">${esc(x.p.name)}</span><span class="pill ${lv===1?'red':'amber'}">💰 ${money(x.pay.amount)||'תשלום'}</span></div>
-          <div class="title" style="margin-top:6px">${lv===1?'לבקש תשלום: ':'ממתינה לתשלום: '}${esc(x.pay.label)}</div>
-          <div class="small muted" style="margin-top:3px">${x.why}${x.st?' · שלב: '+esc(x.st.title):''}</div>
-        </div>`;
-      }
+      const head=(tab,pill)=>`<div class="card tap prio-card p${lv}" onclick="go({v:'project',id:'${x.p.id}',tab:'${tab}'})"><div class="row"><span class="dot" style="background:${x.p.color}"></span><span class="small muted grow">${esc(x.p.name)}</span>${pill||''}</div>`;
+      if(x.kind==='stage')h+=head('timeline',x.s.date?`<span class="pill ${dueCls(x.d)}">${relDays(x.d)}</span>`:'')+`<div class="title mt6">${esc(x.s.title)}</div><div class="small muted mt3">${x.isNext?'השלב הבא · ':''}${x.why}${x.s.date?' · '+fmtDate(x.s.date):''}${x.pays.length?' · 💰 בסיום: '+x.pays.map(p=>esc(p.label)+(p.amount?' '+money(p.amount):'')).join(', '):''}</div></div>`;
+      else if(x.kind==='task')h+=head('tasks',x.t.due?`<span class="pill ${dueCls(x.d)}">${relDays(x.d)}</span>`:'')+`<div class="title mt6">☐ ${esc(x.t.title)}</div><div class="small muted mt3">${x.why}${x.t.due?' · '+fmtDate(x.t.due):''}</div></div>`;
+      else if(x.kind==='pay')h+=head('payments',`<span class="pill ${lv===1?'red':'amber'}">💰 ${money(x.pay.amount)||'תשלום'}</span>`)+`<div class="title mt6">${lv===1?'לבקש תשלום: ':'ממתינה לתשלום: '}${esc(x.pay.label)}</div><div class="small muted mt3">${x.why}${x.st?' · שלב: '+esc(x.st.title):''}</div></div>`;
+      else h+=head('items','<span class="pill amber">💬 '+x.n+'</span>')+`<div class="title mt6">${x.n===1?'תגובה חדשה':x.n+' תגובות חדשות'} מהלקוח</div><div class="small muted mt3">${x.why}</div></div>`;
     }
   }
   return h+'</main>';
 }
 
+/* ---------- views: projects list ---------- */
 function viewProjects(){
-  const act=S.projects.filter(p=>!p.archived), arc=S.projects.filter(p=>p.archived);
-  let h=`<header class="top"><h1>פרויקטים</h1><button class="iconbtn" onclick="addProjectSheet()" aria-label="פרויקט חדש">+</button></header><main>`;
+  const act=S.projects.filter(p=>!p.archived),arc=S.projects.filter(p=>p.archived);
+  let h=`<header class="top"><h1>פרויקטים</h1>${syncDot()}</header><main>`;
   if(!S.projects.length)return h+`<div class="empty"><b>עוד אין פרויקטים</b>לחצי על + כדי להתחיל.</div></main>`;
-  const card=p=>{const done=p.stages.filter(s=>s.done).length, n=p.stages.length, ns=nextStage(p), d=ns?daysTo(ns.date):null;
-    const paid=p.payments.filter(x=>x.status==='שולם').reduce((a,x)=>a+num(x.amount),0), tot=p.payments.reduce((a,x)=>a+num(x.amount),0);
-    return `<div class="card tap" onclick="go({v:'project',id:'${p.id}',tab:'timeline'})">
-      <div class="row"><span class="dot" style="background:${p.color}"></span><div class="grow"><div class="title">${esc(p.name)}</div>${p.client.name?`<div class="small muted">${esc(p.client.name)}</div>`:''}</div>
-      ${ns&&ns.date?`<span class="pill ${d<0?'red':d<=7?'amber':'gray'}">${relDays(d)}</span>`:''}</div>
-      <div class="small muted" style="margin-top:8px">${ns?'הבא: '+esc(ns.title):'✓ כל השלבים הושלמו'}${tot?` · שולם ${money(paid)} מתוך ${money(tot)}`:''}</div>
+  const card=p=>{const done=p.stages.filter(s=>s.done).length,n=p.stages.length,ns=nextStage(p),d=ns?daysTo(ns.date):null;
+    const paid=p.payments.filter(x=>x.status==='שולם').reduce((a,x)=>a+num(x.amount),0),tot=p.payments.reduce((a,x)=>a+num(x.amount),0);
+    return `<div class="card tap" onclick="go({v:'project',id:'${p.id}',tab:'timeline'})"><div class="row"><span class="dot" style="background:${p.color}"></span><div class="grow"><div class="title">${esc(p.name)}</div>${p.client.name?`<div class="small muted">${esc(p.client.name)}</div>`:''}</div>
+      ${p.share.on?'<span class="pill" title="יש קישור ללקוח">🔗</span>':''}${ns&&ns.date?`<span class="pill ${dueCls(d)}">${relDays(d)}</span>`:''}</div>
+      <div class="small muted mt8">${ns?'הבא: '+esc(ns.title):'✓ כל השלבים הושלמו'}${tot?` · שולם ${money(paid)} מתוך ${money(tot)}`:''}</div>
       <div class="progress"><i style="width:${n?Math.round(done/n*100):0}%;background:${p.color}"></i></div></div>`;};
   h+=act.map(card).join('')||'<p class="muted">אין פרויקטים פעילים.</p>';
   if(arc.length)h+=`<h2 class="sec">ארכיון <span class="count">${arc.length}</span></h2>`+arc.map(card).join('');
   return h+'</main>';
 }
 
+/* ---------- views: project ---------- */
+const TABS=[['timeline','ציר זמן'],['tasks','משימות'],['client','לקוח וחוזה'],['payments','תשלומים'],['items','רכישות והשראה'],['meetings','פגישות וביקורים'],['docs','תוכניות ומסמכים'],['notes','הערות']];
 function viewProject(p){
   if(!p){route={v:'projects'};return viewProjects();}
   const tab=route.tab||'timeline';
-  const T=(k,t)=>`<button class="${tab===k?'on':''}" onclick="go({v:'project',id:'${p.id}',tab:'${k}'})">${t}</button>`;
-  let h=`<header class="top"><button class="iconbtn" onclick="go({v:'projects'})" aria-label="חזרה">→</button><h1>${esc(p.name)}</h1><button class="iconbtn" onclick="projectSheet('${p.id}')" aria-label="עריכת פרויקט">✎</button></header><main>`;
-  h+=`<div class="tabs">${T('timeline','ציר זמן')}${T('client','לקוח וחוזה')}${T('payments','תשלומים')}${T('items','רכישות והשראה')}${T('notes','הערות')}</div>`;
-  if(tab==='timeline')h+=tabTimeline(p);
-  else if(tab==='client')h+=tabClient(p);
-  else if(tab==='payments')h+=tabPayments(p);
-  else if(tab==='items')h+=tabItems(p);
-  else if(tab==='notes')h+=`<textarea class="in" style="min-height:50vh" placeholder="כל מה שצריך לזכור על הפרויקט…" oninput="P('${p.id}').notes=this.value;save()">${esc(p.notes)}</textarea>`;
+  let h=`<header class="top"><button class="iconbtn" onclick="go({v:'projects'})" aria-label="חזרה">→</button><h1>${esc(p.name)}</h1>${syncDot()}
+    <button class="iconbtn" onclick="shareSheet('${p.id}')" aria-label="קישור ללקוח" title="קישור ללקוח">${p.share.on?'🔗':'👤'}</button>
+    <button class="iconbtn" onclick="projectSheet('${p.id}')" aria-label="עריכת פרויקט">✎</button></header><main>`;
+  h+=`<div class="tabs">${TABS.map(([k,t])=>`<button class="${tab===k?'on':''}" onclick="go({v:'project',id:'${p.id}',tab:'${k}'})">${t}${k==='tasks'&&p.tasks.some(x=>!x.done)?` <small>${p.tasks.filter(x=>!x.done).length}</small>`:''}</button>`).join('')}</div>`;
+  const f={timeline:tabTimeline,tasks:tabTasks,client:tabClient,payments:tabPayments,items:tabItems,meetings:tabMeetings,docs:tabDocs}[tab];
+  if(f)h+=f(p);
+  else h+=`<textarea class="in" style="min-height:55vh" placeholder="כל מה שצריך לזכור על הפרויקט…" oninput="P('${p.id}').notes=this.value;save('${p.id}')">${esc(p.notes)}</textarea><div class="small muted mt6">ההערות פרטיות. הלקוח לא רואה אותן.</div>`;
   return h+'</main>';
 }
+const eyeBadge=(on,p)=>p.share.on?(on?'<span class="pill green" title="גלוי ללקוח">👁 ללקוח</span>':''):'';
 
 let reorderMode=false;
 function tabTimeline(p){
   const ns=nextStage(p);
-  let h=`<div class="row" style="margin-bottom:12px"><span class="small muted grow">${p.stages.filter(s=>s.done).length} מתוך ${p.stages.length} שלבים הושלמו</span>
-    <button class="btn ghost sm" onclick="reorderMode=!reorderMode;render()">${reorderMode?'סיום':'סידור'}</button>
-    <button class="btn sm" onclick="stageSheet('${p.id}')">+ שלב</button></div><div class="tl">`;
+  let h=`<div class="row mb12"><span class="small muted grow">${p.stages.filter(s=>s.done).length} מתוך ${p.stages.length} שלבים הושלמו</span>
+    <button class="btn ghost sm" onclick="reorderMode=!reorderMode;render()">${reorderMode?'סיום':'סידור'}</button><button class="btn sm" onclick="stageSheet('${p.id}')">+ שלב</button></div><div class="tl">`;
+  let lastPhase='';
   p.stages.forEach((s,i)=>{
-    const d=daysTo(s.date), pays=p.payments.filter(x=>x.stageId===s.id);
+    if(s.phase!==lastPhase){h+=`<div class="phase">${esc(s.phase)}</div>`;lastPhase=s.phase;}
+    const d=daysTo(s.date),pays=p.payments.filter(x=>x.stageId===s.id);
     h+=`<div class="stage ${s.done?'done':''} ${ns&&ns.id===s.id?'next':''}" onclick="${reorderMode?'':`stageSheet('${p.id}','${s.id}')`}">
       <div class="mark" onclick="event.stopPropagation();toggleStage('${p.id}','${s.id}')">${s.done?'✓':''}</div>
-      <div class="row"><div class="grow"><div class="st">${esc(s.title)}</div>
-      <div class="meta">${s.date?`<span class="pill ${s.done?'gray':d<0?'red':d<=7?'amber':'gray'}">${fmtDate(s.date)}${s.done?'':' · '+relDays(d)}</span>`:''}
+      <div class="row"><div class="grow"><div class="st">${esc(s.title)}</div><div class="meta">
+      ${s.date?`<span class="pill ${dueCls(d,s.done)}">${fmtDate(s.date)}${s.done?'':' · '+relDays(d)}</span>`:''}
       ${pays.map(x=>`<span class="pill ${x.status==='שולם'?'green':s.done?'red':''}">💰 ${esc(x.label)}${x.amount?' '+money(x.amount):''}${x.status==='שולם'?' ✓':''}</span>`).join('')}
-      ${ns&&ns.id===s.id?'<span class="pill">השלב הבא</span>':''}</div>
-      ${s.notes?`<div class="small muted" style="margin-top:6px;white-space:pre-wrap">${esc(s.notes)}</div>`:''}</div>
+      ${ns&&ns.id===s.id?'<span class="pill">השלב הבא</span>':''}${s.hidden&&p.share.on?'<span class="pill gray">🙈 מוסתר מהלקוח</span>':''}</div>
+      ${s.notes?`<div class="small muted mt6 pre">${esc(s.notes)}</div>`:''}</div>
       ${reorderMode?`<div class="reorder"><button onclick="event.stopPropagation();moveStage('${p.id}',${i},-1)">▲</button><button onclick="event.stopPropagation();moveStage('${p.id}',${i},1)">▼</button></div>`:''}</div></div>`;
   });
   return h+'</div>';
 }
-function toggleStage(pid,sid){const p=P(pid),s=p.stages.find(x=>x.id===sid);s.done=!s.done;save();render();
-  if(s.done){const pays=p.payments.filter(x=>x.stageId===sid&&x.status==='עתידי');if(pays.length)toast('💰 הגיע הזמן לבקש: '+pays.map(x=>x.label).join(', '));}}
-function moveStage(pid,i,dir){const a=P(pid).stages,j=i+dir;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();render();}
+function toggleStage(pid,sid){const p=P(pid),s=p.stages.find(x=>x.id===sid);s.done=!s.done;save(pid);render();if(s.done)payNudge(p,sid);}
+function payNudge(p,sid){const pays=p.payments.filter(x=>x.stageId===sid&&x.status==='עתידי');if(pays.length)toast('💰 הגיע הזמן לבקש: '+pays.map(x=>x.label).join(', '));}
+function moveStage(pid,i,dir){const a=P(pid).stages,j=i+dir;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];if(a[i].phase!==a[j].phase){const t=a[i].phase;a[i].phase=a[j].phase;a[j].phase=t;}save(pid);render();}
+
+function tabTasks(p){
+  const open=p.tasks.filter(t=>!t.done).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1),done=p.tasks.filter(t=>t.done);
+  let h=`<div class="card row" style="padding:8px 10px"><input class="in grow" id="newTask" placeholder="משימה חדשה… (למשל: לשלוח לספק מידות)" style="border:0" onkeydown="if(event.key==='Enter')addTask('${p.id}')"><button class="btn sm" onclick="addTask('${p.id}')">הוספה</button></div>`;
+  const row=t=>{const d=daysTo(t.due);return `<div class="card task ${t.done?'done':''}"><div class="row"><button class="check" onclick="toggleTask('${p.id}','${t.id}')">${t.done?'✓':''}</button>
+    <div class="grow tap" onclick="taskSheet('${p.id}','${t.id}')"><div class="tt">${esc(t.title)}</div>${t.due?`<span class="pill ${dueCls(d,t.done)} mt3">${fmtDate(t.due)}${t.done?'':' · '+relDays(d)}</span>`:''}</div></div></div>`;};
+  if(!p.tasks.length)h+=`<div class="empty" style="padding:24px">משימות קטנות של הפרויקט: להתקשר לספק, לשלוח הצעה, להזמין דוגמה…<br>משימה עם תאריך תופיע גם בתעדוף.</div>`;
+  h+=open.map(row).join('');
+  if(done.length)h+=`<h2 class="sec">בוצעו <span class="count">${done.length}</span></h2>`+done.map(row).join('');
+  return h;
+}
+function addTask(pid){const i=document.getElementById('newTask'),t=i.value.trim();if(!t)return;P(pid).tasks.push({id:uid(),title:t,due:'',done:false});save(pid);render();setTimeout(()=>{const n=document.getElementById('newTask');n&&n.focus();},0);}
+function toggleTask(pid,tid){const t=P(pid).tasks.find(x=>x.id===tid);t.done=!t.done;save(pid);render();}
 
 function tabClient(p){
   const c=p.client;
-  let h=`<div class="card"><div class="row" style="margin-bottom:10px"><div class="title grow">${esc(c.name)||'<span class="muted">פרטי לקוח</span>'}</div><button class="btn ghost sm" onclick="clientSheet('${p.id}')">עריכה</button></div>
-  <dl class="kv">
-    ${c.phone?`<dt>טלפון</dt><dd><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a> · <a href="https://wa.me/${esc(c.phone.replace(/\D/g,'').replace(/^0/,'972'))}" target="_blank">וואטסאפ</a></dd>`:''}
+  let h=`<div class="card"><div class="row mb12"><div class="title grow">${esc(c.name)||'<span class="muted">פרטי לקוח</span>'}</div><button class="btn ghost sm" onclick="clientSheet('${p.id}')">עריכה</button></div><dl class="kv">
+    ${c.phone?`<dt>טלפון</dt><dd><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a> · <a href="${waLink(c.phone)}" target="_blank">וואטסאפ</a></dd>`:''}
     ${c.email?`<dt>מייל</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd>`:''}
     ${c.address?`<dt>כתובת</dt><dd><a href="https://waze.com/ul?q=${encodeURIComponent(c.address)}" target="_blank">${esc(c.address)}</a></dd>`:''}
     ${c.fee?`<dt>שכר טרחה</dt><dd class="money">${money(c.fee)}</dd>`:''}
-  </dl>
-  ${c.details?`<div style="margin-top:10px;white-space:pre-wrap">${esc(c.details)}</div>`:''}
-  ${!c.phone&&!c.email&&!c.address&&!c.details&&!c.fee?'<div class="small muted">אין עדיין פרטים. לחצי על "עריכה" כדי למלא.</div>':''}
-  </div>`;
+    ${c.budget?`<dt>תקציב הלקוח</dt><dd class="money">${money(c.budget)}</dd>`:''}</dl>
+    ${c.details?`<div class="mt8 pre">${esc(c.details)}</div>`:''}
+    ${!c.phone&&!c.email&&!c.address&&!c.details&&!c.fee?'<div class="small muted">אין עדיין פרטים. לחצי על "עריכה" כדי למלא.</div>':''}</div>`;
   h+=`<h2 class="sec">חוזה</h2><div class="card">`;
-  if(c.contract)h+=`<div class="row"><span style="font-size:24px">📄</span><div class="grow"><div>${esc(c.contract.name)}</div><div class="small muted">${new Date(c.contract.at).toLocaleDateString('he-IL')}</div></div>
-    <button class="btn ghost sm" onclick="openFile('${c.contract.id}')">פתיחה</button><button class="btn danger sm" onclick="removeContract('${p.id}')">הסרה</button></div>`;
-  else h+=`<div class="row"><div class="grow small muted">אפשר לצרף PDF, צילום או קובץ Word של החוזה.</div><button class="btn sm" onclick="uploadContract('${p.id}')">צירוף חוזה</button></div>`;
+  h+=c.contract?`<div class="row"><span style="font-size:24px">📄</span><div class="grow"><div>${esc(c.contract.name)}</div><div class="small muted">פרטי, לא מוצג ללקוח</div></div><button class="btn ghost sm" onclick='openRef(${JSON.stringify(c.contract)})'>פתיחה</button><button class="btn danger sm" onclick="removeContract('${p.id}')">הסרה</button></div>`
+    :`<div class="row"><div class="grow small muted">PDF, צילום או קובץ Word של החוזה.</div><button class="btn sm" onclick="uploadContract('${p.id}')">צירוף חוזה</button></div>`;
   h+=`</div><div class="small muted" style="margin:6px 4px">את שלבי התשלום מהחוזה מכניסים בלשונית "תשלומים" ומחברים כל תשלום לשלב בציר הזמן.</div>`;
+  h+=`<h2 class="sec">תיק לקוח אונליין</h2><div class="card tap" onclick="shareSheet('${p.id}')"><div class="row"><span style="font-size:22px">${p.share.on?'🔗':'👤'}</span><div class="grow"><div class="title">${p.share.on?'הקישור פעיל':'עוד לא נשלח קישור'}</div><div class="small muted">הלקוח רואה התקדמות, פריטים ומסמכים שבחרת, ויכול לאשר פריטים</div></div><span class="muted">›</span></div></div>`;
   return h;
 }
-async function uploadContract(pid){const [f]=await pickFiles('application/pdf,image/*,.doc,.docx');if(!f)return;const p=P(pid);if(p.client.contract)await fileDel(p.client.contract.id);const id='c_'+uid();await fileSet(id,f);p.client.contract={id,name:f.name,at:Date.now()};save();render();toast('החוזה נשמר');}
-async function removeContract(pid){if(!confirm('להסיר את החוזה?'))return;const p=P(pid);await fileDel(p.client.contract.id);p.client.contract=null;save();render();}
-async function openFile(id){const u=await fileURL(id);if(u)window.open(u,'_blank');}
+const waLink=(phone,text)=>`https://wa.me/${String(phone||'').replace(/\D/g,'').replace(/^0/,'972')}${text?'?text='+encodeURIComponent(text):''}`;
+async function uploadContract(pid){const [f]=await pickFiles('application/pdf,image/*,.doc,.docx');if(!f)return;toast('מעלה…');const p=P(pid);const [r]=await uploadFiles([f],true);if(!r)return;if(p.client.contract)DB.deleteFile(p.client.contract);p.client.contract=r;save(pid);render();toast('החוזה נשמר');}
+async function removeContract(pid){if(!confirm('להסיר את החוזה?'))return;const p=P(pid);await DB.deleteFile(p.client.contract);p.client.contract=null;save(pid);render();}
 
 function tabPayments(p){
-  const tot=p.payments.reduce((a,x)=>a+num(x.amount),0), paid=p.payments.filter(x=>x.status==='שולם').reduce((a,x)=>a+num(x.amount),0);
-  let h=`<div class="card"><div class="row"><div class="grow"><div class="small muted">שולם</div><div class="title money">${money(paid)||'₪0'}</div></div>
-    <div class="grow"><div class="small muted">נשאר</div><div class="title money">${money(tot-paid)||'₪0'}</div></div>
-    <div class="grow"><div class="small muted">סה״כ</div><div class="title money">${money(tot)||'₪0'}</div></div></div>
-    <div class="progress"><i style="width:${tot?Math.round(paid/tot*100):0}%;background:var(--green)"></i></div></div>
-  <div class="row" style="margin:16px 2px 10px"><h2 class="sec grow" style="margin:0">פריסת תשלומים</h2><button class="btn sm" onclick="paySheet('${p.id}')">+ תשלום</button></div>`;
+  const tot=p.payments.reduce((a,x)=>a+num(x.amount),0),paid=p.payments.filter(x=>x.status==='שולם').reduce((a,x)=>a+num(x.amount),0);
+  let h=`<div class="card"><div class="row"><div class="grow"><div class="small muted">שולם</div><div class="title money">${money(paid)||'₪0'}</div></div><div class="grow"><div class="small muted">נשאר</div><div class="title money">${money(tot-paid)||'₪0'}</div></div><div class="grow"><div class="small muted">סה״כ</div><div class="title money">${money(tot)||'₪0'}</div></div></div>
+    <div class="progress"><i style="width:${tot?Math.round(paid/tot*100):0}%;background:var(--green)"></i></div>
+    ${num(p.client.fee)&&num(p.client.fee)!==tot?`<div class="small muted mt8">שכר הטרחה בחוזה: ${money(p.client.fee)}. סכום התשלומים לא שווה לו.</div>`:''}</div>
+    <div class="row" style="margin:16px 2px 10px"><h2 class="sec grow" style="margin:0">פריסת תשלומים</h2><button class="btn sm" onclick="paySheet('${p.id}')">+ תשלום</button></div>`;
   if(!p.payments.length)h+=`<div class="empty" style="padding:20px">עוד אין תשלומים.<br>הוסיפי את שלבי התשלום מהחוזה וחברי כל אחד לשלב בציר הזמן. כשהשלב יסומן כגמור, התשלום יקפוץ בתעדוף.</div>`;
-  for(const x of p.payments){const st=p.stages.find(s=>s.id===x.stageId);const due=st&&st.done&&x.status!=='שולם'&&x.status!=='נשלחה בקשה';
+  for(const x of p.payments){const st=p.stages.find(s=>s.id===x.stageId),due=st&&st.done&&x.status==='עתידי';
     const col=x.status==='שולם'?'green':x.status==='נשלחה בקשה'?'amber':(x.status==='לבקש'||due)?'red':'gray';
-    h+=`<div class="card tap" onclick="paySheet('${p.id}','${x.id}')"><div class="row"><div class="grow"><div class="title">${esc(x.label)}</div>
-      <div class="small muted">${st?'בסיום: '+esc(st.title):'לא מחובר לשלב'}${st&&st.date?' · '+fmtDate(st.date):''}</div></div>
-      <div style="text-align:left"><div class="title money">${money(x.amount)}</div><span class="pill ${col}">${due&&x.status==='עתידי'?'לבקש עכשיו':x.status}</span></div></div></div>`;}
+    h+=`<div class="card tap" onclick="paySheet('${p.id}','${x.id}')"><div class="row"><div class="grow"><div class="title">${esc(x.label)}</div><div class="small muted">${st?'בסיום: '+esc(st.title):'לא מחובר לשלב'}${st&&st.date?' · '+fmtDate(st.date):''}</div></div>
+      <div style="text-align:left"><div class="title money">${money(x.amount)}</div><span class="pill ${col}">${due?'לבקש עכשיו':x.status}</span></div></div>
+      ${(due||x.status==='לבקש')&&p.client.phone?`<div class="mt8"><a class="btn ghost sm" onclick="event.stopPropagation();markRequested('${p.id}','${x.id}')" href="${waLink(p.client.phone,`היי ${p.client.name.split(' ')[0]||''}, סיימנו את שלב "${st?st.title:x.label}" 🙂 מצרפת תזכורת לתשלום: ${x.label}${x.amount?' – '+money(x.amount):''}. תודה!`)}" target="_blank">בקשת תשלום בוואטסאפ</a></div>`:''}</div>`;}
   return h;
 }
+function markRequested(pid,xid){const x=P(pid).payments.find(y=>y.id===xid);x.status='נשלחה בקשה';save(pid);setTimeout(render,300);}
 
 let itemFilter='הכול';
+function fbFor(p,iid){return FB.filter(f=>f.project_id===p.id&&f.item_id===iid);}
 function tabItems(p){
-  const cats=['הכול',...ITEM_CATS.filter(c=>p.items.some(i=>i.cat===c))];
-  if(!cats.includes(itemFilter))itemFilter='הכול';
+  markFbSeen(p);
+  const cats=['הכול',...ITEM_CATS.filter(c=>p.items.some(i=>i.cat===c))];if(!cats.includes(itemFilter))itemFilter='הכול';
   const list=p.items.filter(i=>itemFilter==='הכול'||i.cat===itemFilter);
-  const sum=p.items.filter(i=>i.status!=='רעיון'&&i.cat!=='הצעת מחיר').reduce((a,i)=>a+num(i.price),0);
-  let h=`<div class="row" style="margin-bottom:10px"><span class="small muted grow">${p.items.length} פריטים${sum?` · נבחרו ב־${money(sum)}`:''}</span><button class="btn sm" onclick="itemSheet('${p.id}')">+ פריט</button></div>`;
+  const chosen=p.items.filter(i=>i.status!=='רעיון'&&i.cat!=='הצעת מחיר').reduce((a,i)=>a+num(i.price)*(num(i.qty)||1),0),bud=num(p.client.budget);
+  let h=`<div class="row mb12"><span class="small muted grow">${p.items.length} פריטים</span><button class="btn sm" onclick="itemSheet('${p.id}')">+ פריט</button></div>`;
+  if(chosen||bud)h+=`<div class="card"><div class="row"><div class="grow"><div class="small muted">נבחר / הוזמן</div><div class="title money">${money(chosen)||'₪0'}</div></div>${bud?`<div class="grow"><div class="small muted">תקציב</div><div class="title money">${money(bud)}</div></div><div class="grow"><div class="small muted">${bud-chosen>=0?'נשאר':'חריגה'}</div><div class="title money" style="color:${bud-chosen>=0?'var(--green)':'var(--red)'}">${money(Math.abs(bud-chosen))}</div></div>`:''}</div>${bud?`<div class="progress"><i style="width:${Math.min(100,Math.round(chosen/bud*100))}%;background:${chosen>bud?'var(--red)':'var(--accent)'}"></i></div>`:''}</div>`;
   if(cats.length>2)h+=`<div class="filters">${cats.map(c=>`<button class="${c===itemFilter?'on':''}" onclick="itemFilter='${c}';render()">${c}</button>`).join('')}</div>`;
   if(!p.items.length)return h+`<div class="empty" style="padding:20px">כאן אוספים הכול: תמונות מהחנות, חומרים וצבעים, קישורים לרהיטים והצעות מחיר.<br>לחצי על "+ פריט".</div>`;
-  h+=`<div class="grid">`+list.map(i=>`<div class="item" onclick="itemSheet('${p.id}','${i.id}')">
-    <div class="ph" ${i.imgs[0]?`data-img="${i.imgs[0]}"`:''}>${i.imgs[0]?'':i.cat==='הצעת מחיר'?'📄':i.link?'🔗':'◻︎'}</div>
-    <div class="bd"><div class="nm">${esc(i.title)||'ללא שם'}</div><div class="row small" style="margin-top:4px;gap:6px"><span class="muted grow" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(i.cat)}${i.price?' · '+money(i.price):''}</span>
-    <span class="pill ${i.status==='הגיע'?'green':i.status==='הוזמן'?'amber':i.status==='נבחר'?'':'gray'}">${i.status}</span></div></div></div>`).join('')+`</div>`;
+  h+=`<div class="grid">`+list.map(i=>{const fb=fbFor(p,i.id),last=[...fb].reverse().find(f=>f.kind!=='comment');
+    return `<div class="item" onclick="itemSheet('${p.id}','${i.id}')"><div class="ph" ${imgAttr(i.imgs.find(isImg))}>${i.imgs.find(isImg)?'':i.cat==='הצעת מחיר'?'📄':i.link?'🔗':'◻︎'}
+      ${p.share.on&&i.shared?'<span class="eye">👁</span>':''}${last?`<span class="fbk ${last.kind}">${last.kind==='approve'?'✓ אושר':'✕ לא מתאים'}</span>`:fb.length?'<span class="fbk">💬</span>':''}</div>
+    <div class="bd"><div class="nm">${esc(i.title)||'ללא שם'}</div><div class="row small mt3" style="gap:6px"><span class="muted grow ell">${esc(i.cat)}${i.price?' · '+money(i.price):''}</span>
+    <span class="pill ${i.status==='הגיע'?'green':i.status==='הוזמן'?'amber':i.status==='נבחר'?'':'gray'}">${i.status}</span></div></div></div>`;}).join('')+`</div>`;
   return h;
 }
+function markFbSeen(p){const mx=Math.max(0,...FB.filter(f=>f.project_id===p.id).map(f=>f.id));if(mx>p.seenFb){p.seenFb=mx;save(p.id);}}
 
-/* ============ sheets (forms) ============ */
+function tabMeetings(p){
+  let h=`<div class="row mb12"><span class="small muted grow">סיכומי פגישות וביקורים באתר</span><button class="btn sm" onclick="meetSheet('${p.id}')">+ סיכום</button></div>`;
+  if(!p.meetings.length)return h+`<div class="empty" style="padding:20px">אחרי פגישה או ביקור באתר רושמים כאן מה סוכם, מה צריך לעשות ומצרפים תמונות.<br>טיפ: אפשר להכתיב בקול עם המיקרופון שבמקלדת.</div>`;
+  for(const m of [...p.meetings].sort((a,b)=>a.date<b.date?1:-1))h+=`<div class="card tap" onclick="meetSheet('${p.id}','${m.id}')"><div class="row"><div class="grow"><div class="title">${esc(m.title||m.type)}</div><div class="small muted">${esc(m.type)} · ${fmtDate(m.date)}</div></div>${eyeBadge(m.shared,p)}</div>
+    ${m.summary?`<div class="mt8 pre clamp">${esc(m.summary)}</div>`:''}${m.decisions?`<div class="mt8 small"><b>החלטות:</b> <span class="pre">${esc(m.decisions)}</span></div>`:''}
+    ${m.imgs.length?`<div class="thumbs mt8">${m.imgs.slice(0,5).map(r=>`<div class="t sm" ${imgAttr(r)}></div>`).join('')}</div>`:''}</div>`;
+  return h;
+}
+function tabDocs(p){
+  let h=`<div class="row mb12"><span class="small muted grow">סטים של תוכניות, סקיצות, הדמיות, הצעות מחיר</span><button class="btn sm" onclick="addDocs('${p.id}')">+ העלאה</button></div>`;
+  if(!p.docs.length)return h+`<div class="empty" style="padding:20px">העלי לכאן קבצי PDF או תמונות של תוכניות וסקיצות.<br>אפשר לבחור לגבי כל קובץ אם הלקוח יראה אותו.</div>`;
+  for(const d of p.docs)h+=`<div class="card"><div class="row"><div class="docic" ${isImg(d.file)?imgAttr(d.file):''}>${isImg(d.file)?'':'📄'}</div><div class="grow tap" onclick='openRef(${JSON.stringify(d.file)})'><div class="ell">${esc(d.title)}</div><div class="small muted">${new Date(d.at).toLocaleDateString('he-IL')}${d.stageId?' · '+esc((p.stages.find(s=>s.id===d.stageId)||{}).title||''):''}</div></div>
+    ${p.share.on?`<button class="btn ${d.shared?'':'ghost'} sm" onclick="toggleDocShare('${p.id}','${d.id}')">${d.shared?'👁 ללקוח':'פרטי'}</button>`:''}<button class="btn ghost sm" onclick="docSheet('${p.id}','${d.id}')">✎</button></div></div>`;
+  return h;
+}
+async function addDocs(pid){const fs=await pickFiles('application/pdf,image/*,.doc,.docx,.dwg,.xlsx',true);if(!fs.length)return;toast('מעלה…');const rs=await uploadFiles(fs,false);const p=P(pid);
+  rs.forEach(r=>p.docs.unshift({id:uid(),title:r.name.replace(/\.\w+$/,''),file:r,at:Date.now(),shared:false,stageId:''}));save(pid);render();}
+function toggleDocShare(pid,did){const d=P(pid).docs.find(x=>x.id===did);d.shared=!d.shared;save(pid);render();}
+
+/* ---------- suppliers ---------- */
+function viewSuppliers(){
+  const L=S.studio.suppliers||[];
+  let h=`<header class="top"><h1>ספקים</h1>${syncDot()}<button class="iconbtn" onclick="supSheet()" aria-label="ספק חדש">+</button></header><main>`;
+  if(!L.length)return h+`<div class="empty"><b>רשימת ספקים</b>חנויות, נגרים, חשמלאים, ספקי אריחים… במקום אחד לכל הפרויקטים.</div></main>`;
+  const cats=[...new Set(L.map(s=>s.cat||'אחר'))].sort();
+  for(const c of cats){h+=`<h2 class="sec">${esc(c)}</h2>`;
+    for(const s of L.filter(x=>(x.cat||'אחר')===c))h+=`<div class="card tap" onclick="supSheet('${s.id}')"><div class="row"><div class="grow"><div class="title">${esc(s.name)}</div><div class="small muted">${esc([s.contact,s.phone].filter(Boolean).join(' · '))}</div></div>
+      ${s.phone?`<a class="iconbtn" href="tel:${esc(s.phone)}" onclick="event.stopPropagation()">☏</a><a class="iconbtn" href="${waLink(s.phone)}" target="_blank" onclick="event.stopPropagation()">💬</a>`:''}${s.link?`<a class="iconbtn" href="${esc(s.link)}" target="_blank" onclick="event.stopPropagation()">↗</a>`:''}</div>${s.notes?`<div class="small muted mt6 pre">${esc(s.notes)}</div>`:''}</div>`;}
+  return h+'</main>';
+}
+function supSheet(id){const L=S.studio.suppliers=S.studio.suppliers||[];const s=id?L.find(x=>x.id===id):{name:'',cat:'',contact:'',phone:'',link:'',notes:''};
+  sheet(`<h3>${id?'ספק':'ספק חדש'}</h3><label class="f"><span>שם</span><input class="in" id="s_name" value="${esc(s.name)}"></label>
+  <label class="f"><span>תחום</span><input class="in" id="s_cat" list="supcats" value="${esc(s.cat)}" placeholder="רהיטים, אריחים, נגר, תאורה…"><datalist id="supcats">${[...new Set(L.map(x=>x.cat).filter(Boolean).concat(['רהיטים','אריחים וחיפויים','נגרות','תאורה','טקסטיל','אינסטלציה','חשמלאי','קבלן']))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
+  <div class="two"><label class="f"><span>איש קשר</span><input class="in" id="s_contact" value="${esc(s.contact)}"></label><label class="f"><span>טלפון</span><input class="in" id="s_phone" type="tel" value="${esc(s.phone)}"></label></div>
+  <label class="f"><span>אתר</span><input class="in" id="s_link" dir="ltr" value="${esc(s.link)}"></label>
+  <label class="f"><span>הערות (הנחה, זמני אספקה…)</span><textarea class="in" id="s_notes">${esc(s.notes)}</textarea></label>
+  <div class="actions"><button class="btn ghost" onclick="closeSheet()">ביטול</button><button class="btn" onclick="saveSup('${id||''}')">שמירה</button></div>
+  ${id?`<div class="actions"><button class="btn danger" onclick="if(confirm('למחוק את הספק?')){S.studio.suppliers=S.studio.suppliers.filter(x=>x.id!=='${id}');saveStudio();closeSheet();render()}">מחיקה</button></div>`:''}`);}
+function saveSup(id){const d={};['name','cat','contact','phone','link'].forEach(k=>d[k]=val('s_'+k));d.notes=document.getElementById('s_notes').value;if(!d.name)return;
+  if(d.link&&!/^https?:\/\//.test(d.link))d.link='https://'+d.link;
+  const L=S.studio.suppliers;if(id)Object.assign(L.find(x=>x.id===id),d);else L.push({id:uid(),...d});saveStudio();closeSheet();render();}
+
+/* ---------- settings ---------- */
+function viewSettings(){
+  let h=`<header class="top"><h1>הגדרות</h1>${syncDot()}</header><main>
+  <div class="card"><label class="f" style="margin:0"><span>שם הסטודיו (מופיע גם בתיק הלקוח)</span><input class="in" value="${esc(S.studio.brand||'')}" placeholder="הדס בן אליעזר – עיצוב פנים" onchange="S.studio.brand=this.value.trim();saveStudio()"></label></div>
+  <div class="card"><label class="f" style="margin:0"><span>טלפון לחזרה (לכפתור "שליחת הודעה" בתיק הלקוח)</span><input class="in" type="tel" value="${esc(S.studio.phone||'')}" onchange="S.studio.phone=this.value.trim();saveStudio()"></label></div>`;
+  if(CLOUD)h+=`<div class="card"><div class="row"><div class="grow"><div class="title">מחוברת</div><div class="small muted">${esc(curEmail||'')} · הכול נשמר בענן ומסתנכרן בין הטלפון למחשב</div></div><button class="btn ghost sm" onclick="logout()">יציאה</button></div></div>`;
+  else h+=`<div class="card small" style="line-height:1.6">מצב מקומי: המידע נשמר בטלפון הזה בלבד, ותיק לקוח אונליין לא זמין.</div>`;
+  h+=`<div class="card"><div class="title">גיבוי</div><div class="small muted mt3">קובץ עם כל הפרויקטים, הלקוחות והספקים (בלי התמונות עצמן).</div><div class="actions"><button class="btn ghost" onclick="exportBackup()">הורדת גיבוי</button></div></div>
+  <p class="small muted" style="text-align:center;margin-top:24px">הסטודיו · גרסה 1.0</p></main>`;
+  return h;
+}
+function exportBackup(){const blob=new Blob([JSON.stringify({app:'hadas-studio',at:Date.now(),projects:S.projects,studio:S.studio},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`גיבוי-סטודיו-${isoToday()}.json`;a.click();}
+
+/* ---------- sheets ---------- */
 function sheet(html,onMount){closeSheet();const bg=document.createElement('div');bg.className='sheet-bg';bg.id='sheet';bg.innerHTML=`<div class="sheet"><div class="grab"></div>${html}</div>`;
   bg.addEventListener('click',e=>{if(e.target===bg)closeSheet();});document.body.appendChild(bg);onMount&&onMount(bg);hydrateImgs(bg);}
 function closeSheet(){const s=document.getElementById('sheet');if(s)s.remove();}
-const val=id=>document.getElementById(id).value.trim();
-const chipsHTML=(id,opts,cur)=>`<div class="chips" id="${id}" data-v="${esc(cur)}">${opts.map(o=>`<button type="button" class="${o===cur?'on':''}" onclick="const w=this.parentNode;w.dataset.v='${o}';[...w.children].forEach(b=>b.classList.toggle('on',b===this))">${o}</button>`).join('')}</div>`;
+const val=id=>{const e=document.getElementById(id);return e?e.value.trim():'';};
+const chipsHTML=(id,opts,cur)=>`<div class="chips" id="${id}" data-v="${esc(cur)}">${opts.map(o=>`<button type="button" class="${o===cur?'on':''}" onclick="pickChip(this,'${o}')">${o}</button>`).join('')}</div>`;
+function pickChip(b,v){const w=b.parentNode;w.dataset.v=v;[...w.children].forEach(x=>x.classList.toggle('on',x===b));}
+const chipVal=id=>document.getElementById(id).dataset.v;
+const toggleHTML=(id,on,label,sub)=>`<label class="tgl"><input type="checkbox" id="${id}" ${on?'checked':''}><span class="sw"></span><span class="grow">${label}${sub?`<div class="small muted">${sub}</div>`:''}</span></label>`;
+const chk=id=>document.getElementById(id).checked;
 
 function addProjectSheet(){
-  sheet(`<h3>פרויקט חדש</h3>
-  <label class="f"><span>שם הפרויקט</span><input class="in" id="f_name" placeholder="למשל: דירת משפחת כהן, טבעון"></label>
+  sheet(`<h3>פרויקט חדש</h3><label class="f"><span>שם הפרויקט</span><input class="in" id="f_name" placeholder="למשל: דירת משפחת כהן, טבעון"></label>
   <label class="f"><span>שם הלקוח</span><input class="in" id="f_client"></label>
-  <div class="small muted">הפרויקט ייפתח עם ציר זמן מוכן של ${DEFAULT_STAGES.length} שלבים. אפשר לשנות, למחוק ולהוסיף.</div>
-  <div class="actions"><button class="btn ghost" onclick="closeSheet()">ביטול</button><button class="btn" onclick="createProject()">יצירה</button></div>`,()=>setTimeout(()=>document.getElementById('f_name').focus(),250));
-}
-function createProject(){const n=val('f_name');if(!n){document.getElementById('f_name').focus();return;}const p=newProject(n,val('f_client'));S.projects.unshift(p);save();closeSheet();go({v:'project',id:p.id,tab:'timeline'});toast('הפרויקט נוצר. אפשר להוסיף תאריכים לשלבים');}
+  <label class="f"><span>ציר זמן התחלתי</span>${chipsHTML('f_tpl',['תכנון','תכנון + ביצוע'],'תכנון')}</label>
+  <div class="small muted">אפשר לשנות, למחוק ולהוסיף שלבים אחר כך.</div>
+  <div class="actions"><button class="btn ghost" onclick="closeSheet()">ביטול</button><button class="btn" onclick="createProject()">יצירה</button></div>`,()=>setTimeout(()=>document.getElementById('f_name').focus(),250));}
+function createProject(){const n=val('f_name');if(!n)return document.getElementById('f_name').focus();
+  const p=newProject(n,val('f_client'),chipVal('f_tpl')!=='תכנון');S.projects.unshift(p);save(p.id);closeSheet();go({v:'project',id:p.id,tab:'timeline'});toast('הפרויקט נוצר. אפשר להוסיף תאריכים לשלבים');}
 
 function projectSheet(pid){const p=P(pid);
-  sheet(`<h3>עריכת פרויקט</h3>
-  <label class="f"><span>שם הפרויקט</span><input class="in" id="f_name" value="${esc(p.name)}"></label>
-  <label class="f"><span>צבע</span><div class="colors" id="f_color" data-v="${p.color}">${COLORS.map(c=>`<button type="button" style="background:${c}" class="${c===p.color?'on':''}" onclick="const w=this.parentNode;w.dataset.v='${c}';[...w.children].forEach(b=>b.classList.toggle('on',b===this))"></button>`).join('')}</div></label>
-  <div class="actions"><button class="btn ghost" onclick="closeSheet()">ביטול</button><button class="btn" onclick="const p=P('${pid}');p.name=val('f_name')||p.name;p.color=document.getElementById('f_color').dataset.v;save();closeSheet();render()">שמירה</button></div>
-  <div class="actions"><button class="btn ghost" onclick="const p=P('${pid}');p.archived=!p.archived;save();closeSheet();go({v:'projects'})">${p.archived?'החזרה מהארכיון':'העברה לארכיון'}</button><button class="btn danger" onclick="deleteProject('${pid}')">מחיקת פרויקט</button></div>`);
-}
+  sheet(`<h3>עריכת פרויקט</h3><label class="f"><span>שם הפרויקט</span><input class="in" id="f_name" value="${esc(p.name)}"></label>
+  <label class="f"><span>צבע</span><div class="colors" id="f_color" data-v="${p.color}">${COLORS.map(c=>`<button type="button" style="background:${c}" class="${c===p.color?'on':''}" onclick="pickChip(this,'${c}')"></button>`).join('')}</div></label>
+  <div class="actions"><button class="btn ghost" onclick="closeSheet()">ביטול</button><button class="btn" onclick="const p=P('${pid}');p.name=val('f_name')||p.name;p.color=chipVal('f_color');save('${pid}');closeSheet();render()">שמירה</button></div>
+  <div class="actions"><button class="btn ghost" onclick="const p=P('${pid}');p.archived=!p.archived;save('${pid}');closeSheet();go({v:'projects'})">${p.archived?'החזרה מהארכיון':'העברה לארכיון'}</button><button class="btn danger" onclick="deleteProject('${pid}')">מחיקת פרויקט</button></div>`);}
 async function deleteProject(pid){const p=P(pid);if(!confirm(`למחוק את "${p.name}" עם כל התמונות והקבצים? אי אפשר לשחזר.`))return;
-  for(const i of p.items)for(const f of i.imgs)await fileDel(f);if(p.client.contract)await fileDel(p.client.contract.id);
-  S.projects=S.projects.filter(x=>x.id!==pid);save();closeSheet();go({v:'projects'});}
+  try{S.projects=S.projects.filter(x=>x.id!==pid);dirty.delete(pid);await DB.deleteProject(p);cacheLocal();closeSheet();go({v:'projects'});}catch(e){S.projects.push(p);toast('המחיקה נכשלה, נסי שוב');}}
 
-function stageSheet(pid,sid){const p=P(pid),s=sid?p.stages.find(x=>x.id===sid):{title:'',date:'',notes:'',done:false};
+function stageSheet(pid,sid){const p=P(pid),s=sid?p.stages.find(x=>x.id===sid):{title:'',date:'',notes:'',done:false,hidden:false,phase:(p.stages[p.stages.length-1]||{}).phase||'תכנון'};
   sheet(`<h3>${sid?'עריכת שלב':'שלב חדש'}</h3>
   <label class="f"><span>שם השלב</span><input class="in" id="f_t" value="${esc(s.title)}" placeholder="למשל: הגשת סט תוכניות חשמל"></label>
-  <label class="f"><span>תאריך יעד</span><input class="in" type="date" id="f_d" value="${s.date}"></label>
+  <div class="two"><label class="f"><span>תאריך יעד</span><input class="in" type="date" id="f_d" value="${s.date}"></label><label class="f"><span>שלב</span>${chipsHTML('f_ph',['תכנון','ביצוע'],s.phase)}</label></div>
   ${!sid?`<label class="f"><span>מיקום בציר</span><select class="in" id="f_pos"><option value="end">בסוף</option>${p.stages.map((x,i)=>`<option value="${i}">לפני: ${esc(x.title)}</option>`).join('')}</select></label>`:''}
   <label class="f"><span>הערות</span><textarea class="in" id="f_n">${esc(s.notes)}</textarea></label>
-  ${sid?`<label class="row" style="margin:4px 2px 8px;gap:8px"><input type="checkbox" id="f_done" ${s.done?'checked':''} style="width:20px;height:20px"> הושלם</label>`:''}
+  ${sid?toggleHTML('f_done',s.done,'הושלם'):''}${toggleHTML('f_hid',s.hidden,'להסתיר מהלקוח','לא יופיע בתיק הלקוח')}
   <div class="actions"><button class="btn ghost" onclick="closeSheet()">ביטול</button><button class="btn" onclick="saveStage('${pid}','${sid||''}')">שמירה</button></div>
-  ${sid?`<div class="actions"><button class="btn danger" onclick="deleteStage('${pid}','${sid}')">מחיקת השלב</button></div>`:''}`);
-}
+  ${sid?`<div class="actions"><button class="btn danger" onclick="deleteStage('${pid}','${sid}')">מחיקת השלב</button></div>`:''}`);}
 function saveStage(pid,sid){const p=P(pid),t=val('f_t');if(!t)return;
-  if(sid){const s=p.stages.find(x=>x.id===sid);const was=s.done;Object.assign(s,{title:t,date:document.getElementById('f_d').value,notes:document.getElementById('f_n').value,done:document.getElementById('f_done').checked});
-    closeSheet();save();render();if(!was&&s.done){const pays=p.payments.filter(x=>x.stageId===sid&&x.status==='עתידי');if(pays.length)toast('💰 הגיע הזמן לבקש: '+pays.map(x=>x.label).join(', '));}return;}
-  const s={id:uid(),title:t,date:document.getElementById('f_d').value,notes:document.getElementById('f_n').value,done:false};
-  const pos=document.getElementById('f_pos').value; if(pos==='end')p.stages.push(s);else p.stages.splice(+pos,0,s);
-  closeSheet();save();render();}
-function deleteStage(pid,sid){const p=P(pid);if(!confirm('למחוק את השלב?'))return;p.stages=p.stages.filter(x=>x.id!==sid);p.payments.forEach(x=>{if(x.stageId===sid)x.stageId='';});closeSheet();save();render();}
+  const d={title:t,date:document.getElementById('f_d').value,notes:document.getElementById('f_n').value,phase:chipVal('f_ph'),hidden:chk('f_hid')};
+  if(sid){const s=p.stages.find(x=>x.id===sid),was=s.done;Object.assign(s,d,{done:chk('f_done')});closeSheet();save(pid);render();if(!was&&s.done)payNudge(p,sid);return;}
+  const s={id:uid(),done:false,...d},pos=document.getElementById('f_pos').value;if(pos==='end')p.stages.push(s);else p.stages.splice(+pos,0,s);closeSheet();save(pid);render();}
+function deleteStage(pid,sid){const p=P(pid);if(!confirm('למחוק את השלב?'))return;p.stages=p.stages.filter(x=>x.id!==sid);p.payments.forEach(x=>{if(x.stageId===sid)x.stageId='';});closeSheet();save(pid);render();}
+
+function taskSheet(pid,tid){const t=P(pid).tasks.find(x=>x.id===tid);
+  sheet(`<h3>משימה</h3><label class="f"><span>מה צריך לעשות</span><input class="in" id="t_t" value="${esc(t.title)}"></label><label class="f"><span>עד מתי</span><input class="in" type="date" id="t_d" value="${t.due}"></label>
+  <div class="actions"><button class="btn ghost" onclick="closeSheet()">ביטול</button><button class="btn" onclick="const t=P('${pid}').tasks.find(x=>x.id==='${tid}');t.title=val('t_t')||t.title;t.due=document.getElementById('t_d').value;save('${pid}');closeSheet();render()">שמירה</button></div>
+  <div class="actions"><button class="btn danger" onclick="P('${pid}').tasks=P('${pid}').tasks.filter(x=>x.id!=='${tid}');save('${pid}');closeSheet();render()">מחיקה</button></div>`);}
 
 function clientSheet(pid){const c=P(pid).client;
-  sheet(`<h3>פרטי לקוח</h3>
-  <label class="f"><span>שם / שמות</span><input class="in" id="c_name" value="${esc(c.name)}"></label>
-  <div class="two"><label class="f"><span>טלפון</span><input class="in" id="c_phone" type="tel" value="${esc(c.phone)}"></label>
-  <label class="f"><span>מייל</span><input class="in" id="c_email" type="email" value="${esc(c.email)}"></label></div>
+  sheet(`<h3>פרטי לקוח</h3><label class="f"><span>שם / שמות</span><input class="in" id="c_name" value="${esc(c.name)}"></label>
+  <div class="two"><label class="f"><span>טלפון</span><input class="in" id="c_phone" type="tel" value="${esc(c.phone)}"></label><label class="f"><span>מייל</span><input class="in" id="c_email" type="email" value="${esc(c.email)}"></label></div>
   <label class="f"><span>כתובת הנכס</span><input class="in" id="c_address" value="${esc(c.address)}"></label>
-  <label class="f"><span>שכר טרחה כולל (₪)</span><input class="in" id="c_fee" inputmode="decimal" value="${esc(c.fee)}"></label>
-  <label class="f"><span>נתונים ופרטים נוספים</span><textarea class="in" id="c_details" placeholder="גודל הנכס, בני משפחה, טעם, תקציב, דברים חשובים…">${esc(c.details)}</textarea></label>
-  <div class="actions"><button class="btn ghost" onclick="closeSheet()">ביטול</button><button class="btn" onclick="saveClient('${pid}')">שמירה</button></div>`);
-}
-function saveClient(pid){const c=P(pid).client;['name','phone','email','address','fee'].forEach(k=>c[k]=val('c_'+k));c.details=document.getElementById('c_details').value;
-  const p=P(pid);closeSheet();save();render();}
+  <div class="two"><label class="f"><span>שכר טרחה (₪)</span><input class="in" id="c_fee" inputmode="decimal" value="${esc(c.fee)}"></label><label class="f"><span>תקציב לרכישות (₪)</span><input class="in" id="c_budget" inputmode="decimal" value="${esc(c.budget)}"></label></div>
+  <label class="f"><span>נתונים ופרטים נוספים</span><textarea class="in" id="c_details" placeholder="גודל הנכס, בני משפחה, סגנון, דברים חשובים…">${esc(c.details)}</textarea></label>
+  <div class="actions"><button class="btn ghost" onclick="closeSheet()">ביטול</button><button class="btn" onclick="saveClient('${pid}')">שמירה</button></div>`);}
+function saveClient(pid){const c=P(pid).client;['name','phone','email','address','fee','budget'].forEach(k=>c[k]=val('c_'+k));c.details=document.getElementById('c_details').value;closeSheet();save(pid);render();}
 
 function paySheet(pid,xid){const p=P(pid),x=xid?p.payments.find(y=>y.id===xid):{label:`תשלום ${p.payments.length+1}`,amount:'',stageId:'',status:'עתידי',notes:''};
   sheet(`<h3>${xid?'עריכת תשלום':'תשלום חדש'}</h3>
-  <div class="two"><label class="f"><span>שם התשלום</span><input class="in" id="y_l" value="${esc(x.label)}"></label>
-  <label class="f"><span>סכום (₪)</span><input class="in" id="y_a" inputmode="decimal" value="${esc(x.amount)}"></label></div>
+  <div class="two"><label class="f"><span>שם התשלום</span><input class="in" id="y_l" value="${esc(x.label)}"></label><label class="f"><span>סכום (₪)</span><input class="in" id="y_a" inputmode="decimal" value="${esc(x.amount)}"></label></div>
   <label class="f"><span>משולם בסיום השלב</span><select class="in" id="y_s"><option value="">ללא שלב</option>${p.stages.map(s=>`<option value="${s.id}" ${s.id===x.stageId?'selected':''}>${esc(s.title)}${s.date?' · '+fmtDate(s.date):''}</option>`).join('')}</select></label>
   <label class="f"><span>סטטוס</span>${chipsHTML('y_st',PAY_STATUS,x.status)}</label>
   <label class="f"><span>הערות</span><input class="in" id="y_n" value="${esc(x.notes||'')}"></label>
   <div class="actions"><button class="btn ghost" onclick="closeSheet()">ביטול</button><button class="btn" onclick="savePay('${pid}','${xid||''}')">שמירה</button></div>
-  ${xid?`<div class="actions"><button class="btn danger" onclick="if(confirm('למחוק?')){P('${pid}').payments=P('${pid}').payments.filter(y=>y.id!=='${xid}');closeSheet();save();render()}">מחיקה</button></div>`:''}`);
-}
-function savePay(pid,xid){const p=P(pid);const d={label:val('y_l')||'תשלום',amount:val('y_a'),stageId:document.getElementById('y_s').value,status:document.getElementById('y_st').dataset.v,notes:val('y_n')};
-  if(xid)Object.assign(p.payments.find(y=>y.id===xid),d);else p.payments.push({id:uid(),...d});closeSheet();save();render();}
+  ${xid?`<div class="actions"><button class="btn danger" onclick="if(confirm('למחוק?')){P('${pid}').payments=P('${pid}').payments.filter(y=>y.id!=='${xid}');closeSheet();save('${pid}');render()}">מחיקה</button></div>`:''}`);}
+function savePay(pid,xid){const p=P(pid),d={label:val('y_l')||'תשלום',amount:val('y_a'),stageId:document.getElementById('y_s').value,status:chipVal('y_st'),notes:val('y_n')};
+  if(xid)Object.assign(p.payments.find(y=>y.id===xid),d);else p.payments.push({id:uid(),...d});closeSheet();save(pid);render();}
 
-let draftImgs=[];
-function itemSheet(pid,iid){const p=P(pid),i=iid?p.items.find(y=>y.id===iid):{title:'',cat:itemFilter!=='הכול'?itemFilter:'רהיטים',link:'',price:'',supplier:'',status:'רעיון',notes:'',imgs:[]};
-  draftImgs=[...i.imgs];
+let draft=[];
+function thumbsHTML(){return draft.map((r,k)=>`<div class="t" ${isImg(r)?imgAttr(r):''} onclick='viewRef(${k})'>${isImg(r)?'':'📄'}<button onclick="event.stopPropagation();draft.splice(${k},1);drawThumbs()">✕</button></div>`).join('')+`<button type="button" class="addph" onclick="addDraft()" aria-label="הוספת תמונה">+</button>`;}
+function drawThumbs(){const w=document.getElementById('thumbs');if(!w)return;w.innerHTML=thumbsHTML();hydrateImgs(w);}
+async function addDraft(){const fs=await pickFiles('image/*,application/pdf',true);if(!fs.length)return;const w=document.getElementById('thumbs');if(w)w.insertAdjacentHTML('beforeend','<span class="small muted">מעלה…</span>');draft.push(...await uploadFiles(fs,false));drawThumbs();}
+async function viewRef(k){const r=draft[k];if(!isImg(r))return openRef(r);const u=await refURL(r);const v=document.createElement('div');v.className='viewer';v.innerHTML=`<img src="${u}">`;v.onclick=()=>v.remove();document.body.appendChild(v);}
+async function cleanupRemoved(oldRefs,newRefs){const keep=new Set(newRefs.map(r=>r.id));for(const r of oldRefs)if(!keep.has(r.id))DB.deleteFile(r).catch(()=>{});}
+
+function itemSheet(pid,iid){const p=P(pid),i=iid?p.items.find(y=>y.id===iid):{title:'',cat:itemFilter!=='הכול'?itemFilter:'רהיטים',link:'',price:'',qty:'',supplier:'',status:'רעיון',notes:'',imgs:[],shared:true};
+  draft=[...i.imgs];const sups=(S.studio.suppliers||[]).map(s=>s.name);const fb=iid?fbFor(p,iid):[];
   sheet(`<h3>${iid?'פריט':'פריט חדש'}</h3>
-  <label class="f"><span>תמונות</span><div class="thumbs" id="thumbs"></div></label>
+  <label class="f"><span>תמונות / קבצים</span><div class="thumbs" id="thumbs"></div></label>
   <label class="f"><span>שם</span><input class="in" id="i_t" value="${esc(i.title)}" placeholder="למשל: ספה אפורה, אריח 60×120"></label>
   <label class="f"><span>סוג</span>${chipsHTML('i_c',ITEM_CATS,i.cat)}</label>
-  <label class="f"><span>קישור</span><div class="row"><input class="in grow" id="i_l" type="url" dir="ltr" value="${esc(i.link)}" placeholder="https://"><button type="button" class="btn ghost sm" onclick="pasteLink()">הדבקה</button>${i.link?`<a class="btn ghost sm" href="${esc(i.link)}" target="_blank" style="text-decoration:none">פתיחה</a>`:''}</div></label>
-  <div class="two"><label class="f"><span>מחיר (₪)</span><input class="in" id="i_p" inputmode="decimal" value="${esc(i.price)}"></label>
-  <label class="f"><span>ספק / חנות</span><input class="in" id="i_s" value="${esc(i.supplier)}"></label></div>
+  <label class="f"><span>קישור</span><div class="row"><input class="in grow" id="i_l" type="url" dir="ltr" value="${esc(i.link)}" placeholder="https://"><button type="button" class="btn ghost sm" onclick="pasteLink()">הדבקה</button>${i.link?`<a class="btn ghost sm" href="${esc(i.link)}" target="_blank">פתיחה</a>`:''}</div></label>
+  <div class="three"><label class="f"><span>מחיר ליחידה (₪)</span><input class="in" id="i_p" inputmode="decimal" value="${esc(i.price)}"></label><label class="f"><span>כמות</span><input class="in" id="i_q" inputmode="decimal" value="${esc(i.qty||'')}" placeholder="1"></label>
+  <label class="f"><span>ספק / חנות</span><input class="in" id="i_s" list="suplist" value="${esc(i.supplier)}"><datalist id="suplist">${sups.map(s=>`<option value="${esc(s)}">`).join('')}</datalist></label></div>
   <label class="f"><span>סטטוס</span>${chipsHTML('i_st',ITEM_STATUS,i.status)}</label>
   <label class="f"><span>הערות (מידות, גוון, קוד מוצר…)</span><textarea class="in" id="i_n">${esc(i.notes)}</textarea></label>
+  ${toggleHTML('i_sh',i.shared,'להציג ללקוח','יופיע בתיק הלקוח והוא יוכל לאשר או להגיב')}
+  ${fb.length?`<div class="card mt8"><div class="small muted mb6">תגובות הלקוח</div>${fb.map(f=>`<div class="fbrow"><span class="pill ${f.kind==='approve'?'green':f.kind==='reject'?'red':''}">${f.kind==='approve'?'✓ אישר':f.kind==='reject'?'✕ לא מתאים':'💬'}</span> ${esc(f.comment||'')} <span class="small muted">${new Date(f.created_at).toLocaleDateString('he-IL')}</span></div>`).join('')}</div>`:''}
   <div class="actions"><button class="btn ghost" onclick="closeSheet()">ביטול</button><button class="btn" onclick="saveItem('${pid}','${iid||''}')">שמירה</button></div>
-  ${iid?`<div class="actions"><button class="btn danger" onclick="deleteItem('${pid}','${iid}')">מחיקת פריט</button></div>`:''}`,()=>drawThumbs());
-}
-async function drawThumbs(){const w=document.getElementById('thumbs');if(!w)return;
-  w.innerHTML=draftImgs.map((id,k)=>`<div class="t" data-img="${id}" onclick="viewImg('${id}')"><button onclick="event.stopPropagation();draftImgs.splice(${k},1);drawThumbs()">✕</button></div>`).join('')+`<button type="button" class="addph" onclick="addImgs()" aria-label="הוספת תמונה">+</button>`;
-  await hydrateImgs(w);}
-async function addImgs(){const fs=await pickFiles('image/*,application/pdf',true);for(const f of fs){const b=await compress(f);const id='i_'+uid();await fileSet(id,b);draftImgs.push(id);}drawThumbs();}
-async function viewImg(id){const b=await fileGet(id);if(b&&b.type==='application/pdf')return openFile(id);const u=await fileURL(id);const v=document.createElement('div');v.className='viewer';v.innerHTML=`<img src="${u}">`;v.onclick=()=>v.remove();document.body.appendChild(v);}
-async function pasteLink(){try{const t=await navigator.clipboard.readText();if(t)document.getElementById('i_l').value=t.trim();}catch(e){toast('אין גישה ללוח. הדביקי ידנית');}}
-async function saveItem(pid,iid){const p=P(pid);const d={title:val('i_t'),cat:document.getElementById('i_c').dataset.v,link:val('i_l'),price:val('i_p'),supplier:val('i_s'),status:document.getElementById('i_st').dataset.v,notes:document.getElementById('i_n').value,imgs:[...draftImgs]};
+  ${iid?`<div class="actions"><button class="btn danger" onclick="deleteItem('${pid}','${iid}')">מחיקת פריט</button></div>`:''}`,()=>drawThumbs());}
+async function pasteLink(){try{const t=await navigator.clipboard.readText();if(t)document.getElementById('i_l').value=t.trim();}catch(e){toast('הדביקי ידנית בשדה');}}
+function saveItem(pid,iid){const p=P(pid),d={title:val('i_t'),cat:chipVal('i_c'),link:val('i_l'),price:val('i_p'),qty:val('i_q'),supplier:val('i_s'),status:chipVal('i_st'),notes:document.getElementById('i_n').value,imgs:[...draft],shared:chk('i_sh')};
   if(d.link&&!/^https?:\/\//.test(d.link))d.link='https://'+d.link;
-  if(iid){const it=p.items.find(y=>y.id===iid);for(const f of it.imgs)if(!d.imgs.includes(f))await fileDel(f);Object.assign(it,d);}else p.items.unshift({id:uid(),...d});
-  closeSheet();save();render();}
-async function deleteItem(pid,iid){if(!confirm('למחוק את הפריט?'))return;const p=P(pid),it=p.items.find(y=>y.id===iid);for(const f of it.imgs)await fileDel(f);p.items=p.items.filter(y=>y.id!==iid);closeSheet();save();render();}
+  if(iid){const it=p.items.find(y=>y.id===iid);cleanupRemoved(it.imgs,d.imgs);Object.assign(it,d);}else p.items.unshift({id:uid(),...d});closeSheet();save(pid);render();}
+function deleteItem(pid,iid){if(!confirm('למחוק את הפריט?'))return;const p=P(pid),it=p.items.find(y=>y.id===iid);cleanupRemoved(it.imgs,[]);p.items=p.items.filter(y=>y.id!==iid);closeSheet();save(pid);render();}
 
-/* ============ settings / backup ============ */
-function settingsSheet(){
-  sheet(`<h3>הגדרות וגיבוי</h3>
-  <div class="card small" style="line-height:1.6">כל המידע נשמר בטלפון הזה בלבד. כדאי לגבות פעם בשבוע ולשמור את הקובץ בדרייב או לשלוח אותו לעצמך.</div>
-  <div class="actions"><button class="btn" onclick="exportBackup()">שמירת גיבוי</button><button class="btn ghost" onclick="importBackup()">שחזור מגיבוי</button></div>
-  <div class="small muted" style="margin-top:14px">${S.settings.lastBackup?'גיבוי אחרון: '+new Date(S.settings.lastBackup).toLocaleDateString('he-IL'):'עוד לא בוצע גיבוי'}</div>`);
+function meetSheet(pid,mid){const p=P(pid),m=mid?p.meetings.find(x=>x.id===mid):{date:isoToday(),type:'פגישה',title:'',summary:'',decisions:'',imgs:[],shared:false};
+  draft=[...m.imgs];
+  sheet(`<h3>${mid?'סיכום':'סיכום חדש'}</h3>
+  <div class="two"><label class="f"><span>תאריך</span><input class="in" type="date" id="m_d" value="${m.date}"></label><label class="f"><span>סוג</span>${chipsHTML('m_ty',MEET_TYPES,m.type)}</label></div>
+  <label class="f"><span>כותרת</span><input class="in" id="m_t" value="${esc(m.title)}" placeholder="למשל: ביקור באתר – אחרי הריסה"></label>
+  <label class="f"><span>מה היה</span><textarea class="in" id="m_s" placeholder="אפשר להכתיב עם המיקרופון במקלדת 🎤">${esc(m.summary)}</textarea></label>
+  <label class="f"><span>החלטות ומה הלאה</span><textarea class="in" id="m_x">${esc(m.decisions)}</textarea></label>
+  <label class="f"><span>תמונות</span><div class="thumbs" id="thumbs"></div></label>
+  ${toggleHTML('m_sh',m.shared,'להציג ללקוח','הסיכום והתמונות יופיעו בתיק הלקוח')}
+  <label class="tgl"><input type="checkbox" id="m_task"><span class="sw"></span><span class="grow">להפוך כל שורה ב"החלטות" למשימה</span></label>
+  <div class="actions"><button class="btn ghost" onclick="closeSheet()">ביטול</button><button class="btn" onclick="saveMeet('${pid}','${mid||''}')">שמירה</button></div>
+  ${mid?`<div class="actions"><button class="btn danger" onclick="if(confirm('למחוק?')){const p=P('${pid}'),m=p.meetings.find(x=>x.id==='${mid}');cleanupRemoved(m.imgs,[]);p.meetings=p.meetings.filter(x=>x.id!=='${mid}');save('${pid}');closeSheet();render()}">מחיקה</button></div>`:''}`,()=>drawThumbs());}
+function saveMeet(pid,mid){const p=P(pid),d={date:document.getElementById('m_d').value||isoToday(),type:chipVal('m_ty'),title:val('m_t'),summary:document.getElementById('m_s').value,decisions:document.getElementById('m_x').value,imgs:[...draft],shared:chk('m_sh')};
+  if(chk('m_task'))d.decisions.split('\n').map(l=>l.replace(/^[-•*\d.)\s]+/,'').trim()).filter(Boolean).forEach(t=>p.tasks.push({id:uid(),title:t,due:'',done:false}));
+  if(mid){const m=p.meetings.find(x=>x.id===mid);cleanupRemoved(m.imgs,d.imgs);Object.assign(m,d);}else p.meetings.push({id:uid(),...d});closeSheet();save(pid);render();}
+
+function docSheet(pid,did){const p=P(pid),d=p.docs.find(x=>x.id===did);
+  sheet(`<h3>מסמך</h3><label class="f"><span>שם</span><input class="in" id="d_t" value="${esc(d.title)}"></label>
+  <label class="f"><span>שייך לשלב</span><select class="in" id="d_s"><option value="">—</option>${p.stages.map(s=>`<option value="${s.id}" ${s.id===d.stageId?'selected':''}>${esc(s.title)}</option>`).join('')}</select></label>
+  ${toggleHTML('d_sh',d.shared,'להציג ללקוח')}
+  <div class="actions"><button class="btn ghost" onclick="closeSheet()">ביטול</button><button class="btn" onclick="const d=P('${pid}').docs.find(x=>x.id==='${did}');d.title=val('d_t')||d.title;d.stageId=document.getElementById('d_s').value;d.shared=chk('d_sh');save('${pid}');closeSheet();render()">שמירה</button></div>
+  <div class="actions"><button class="btn danger" onclick="if(confirm('למחוק את הקובץ?')){const p=P('${pid}'),d=p.docs.find(x=>x.id==='${did}');DB.deleteFile(d.file);p.docs=p.docs.filter(x=>x.id!=='${did}');save('${pid}');closeSheet();render()}">מחיקה</button></div>`);}
+
+/* ---------- client portal ---------- */
+function portalURL(p){return new URL('client.html?t='+p.share.token,location.href).href;}
+function buildPortal(p){const sh=p.share,pub=r=>r&&r.b==='media'?{url:Cloud.pub(r),name:r.name,img:isImg(r)}:null;
+  const stages=p.stages.filter(s=>!s.hidden);
+  return{v:1,name:p.name,client:(p.client.name||''),studio:S.studio.brand||'',studioPhone:S.studio.phone||'',updated:Date.now(),
+    sections:{progress:sh.progress,items:sh.items,prices:sh.prices,meetings:sh.meetings,docs:sh.docs,payments:sh.payments},
+    stages:sh.progress?stages.map(s=>({id:s.id,title:s.title,phase:s.phase,date:s.date,done:s.done})):[],
+    items:sh.items?p.items.filter(i=>i.shared).map(i=>({id:i.id,title:i.title,cat:i.cat,status:i.status,link:i.link,supplier:i.supplier,notes:i.notes,price:sh.prices?i.price:'',qty:sh.prices?i.qty:'',imgs:i.imgs.map(pub).filter(Boolean)})):[],
+    meetings:sh.meetings?p.meetings.filter(m=>m.shared).sort((a,b)=>a.date<b.date?1:-1).map(m=>({date:m.date,type:m.type,title:m.title,summary:m.summary,decisions:m.decisions,imgs:m.imgs.map(pub).filter(Boolean)})):[],
+    docs:sh.docs?p.docs.filter(d=>d.shared).map(d=>({title:d.title,file:pub(d.file),at:d.at})).filter(d=>d.file):[],
+    payments:sh.payments?p.payments.map(x=>({label:x.label,amount:x.amount,status:x.status,stage:(p.stages.find(s=>s.id===x.stageId)||{}).title||''})):[]};}
+function shareSheet(pid){const p=P(pid),sh=p.share;
+  if(!CLOUD)return sheet(`<h3>תיק לקוח אונליין</h3><div class="card small" style="line-height:1.7">כדי לשלוח ללקוח קישור צריך לחבר את האפליקציה לענן. עכשיו היא במצב מקומי (בטלפון בלבד).</div><div class="actions"><button class="btn" onclick="closeSheet()">הבנתי</button></div>`);
+  const link=sh.on?portalURL(p):'';
+  sheet(`<h3>תיק לקוח אונליין</h3>
+  ${toggleHTML('sh_on',sh.on,'קישור פעיל','מי שיש לו את הקישור רואה את התיק. כיבוי מבטל את הקישור מיד.')}
+  <div class="card mt8"><div class="small muted mb6">מה הלקוח רואה</div>
+  ${toggleHTML('sh_progress',sh.progress,'התקדמות וציר זמן','שלבים שסימנת "להסתיר" לא יוצגו')}
+  ${toggleHTML('sh_items',sh.items,'פריטים שנבחרו','רק פריטים שסימנת "להציג ללקוח". הלקוח יכול לאשר ולהגיב')}
+  ${toggleHTML('sh_prices',sh.prices,'מחירי פריטים')}
+  ${toggleHTML('sh_meetings',sh.meetings,'סיכומי פגישות','רק סיכומים שסימנת')}
+  ${toggleHTML('sh_docs',sh.docs,'תוכניות ומסמכים','רק קבצים שסימנת')}
+  ${toggleHTML('sh_payments',sh.payments,'פריסת תשלומים')}</div>
+  ${link?`<div class="card mt8"><div class="small muted mb6">הקישור</div><div class="ell" dir="ltr" style="font-size:13px">${esc(link)}</div>
+    <div class="actions"><button class="btn ghost sm" onclick="copyLink('${pid}')">העתקה</button>${p.client.phone?`<a class="btn sm" target="_blank" href="${waLink(p.client.phone,`היי ${p.client.name.split(' ')[0]||''} 🙂 זה הקישור לתיק הפרויקט שלכם, אפשר לראות בו את ההתקדמות, הפריטים שבחרנו והתוכניות: ${link}`)}">שליחה בוואטסאפ</a>`:''}<a class="btn ghost sm" target="_blank" href="${esc(link)}">תצוגה</a></div>
+    <button class="linkbtn mt8" onclick="if(confirm('ליצור קישור חדש? הקישור הקודם יפסיק לעבוד.')){P('${pid}').share.token=token();saveShare('${pid}',true)}">יצירת קישור חדש (ביטול הישן)</button></div>`:''}
+  <div class="actions"><button class="btn ghost" onclick="closeSheet()">סגירה</button><button class="btn" onclick="saveShare('${pid}')">שמירה</button></div>`);}
+async function saveShare(pid,keepOpen){const p=P(pid),sh=p.share;
+  ['on','progress','items','prices','meetings','docs','payments'].forEach(k=>{const e=document.getElementById('sh_'+k);if(e)sh[k]=e.checked;});
+  if(sh.on&&!sh.token)sh.token=token();
+  dirty.add(pid);await flush();
+  if(syncState==='err')return toast('אין חיבור. ננסה שוב אוטומטית');
+  render();if(sh.on){shareSheet(pid);toast('התיק עודכן');}else{closeSheet();toast('הקישור כבוי');}}
+async function copyLink(pid){try{await navigator.clipboard.writeText(portalURL(P(pid)));toast('הקישור הועתק');}catch(e){prompt('העתיקי:',portalURL(P(pid)));}}
+
+/* ---------- auth (cloud) ---------- */
+let curEmail='';
+function viewLogin(msg){document.getElementById('nav').style.display='none';
+  document.getElementById('app').innerHTML=`<main class="login"><div class="brand big">הסטודיו<span>.</span></div><p class="muted">ניהול פרויקטים, לקוחות ורכישות</p>
+  <div class="card"><label class="f"><span>מייל</span><input class="in" id="l_e" type="email" autocomplete="username" dir="ltr"></label>
+  <label class="f"><span>סיסמה</span><input class="in" id="l_p" type="password" autocomplete="current-password" dir="ltr" onkeydown="if(event.key==='Enter')login()"></label>
+  <div id="l_msg" class="small" style="color:var(--red);min-height:18px">${esc(msg||'')}</div>
+  <button class="btn block" onclick="login()">כניסה</button>
+  <button class="linkbtn mt8" onclick="signup()">פעם ראשונה? יצירת משתמש</button> · <button class="linkbtn mt8" onclick="resetPw()">שכחתי סיסמה</button></div></main>`;}
+async function login(){const {error}=await sb.auth.signInWithPassword({email:val('l_e'),password:document.getElementById('l_p').value});
+  if(error)return document.getElementById('l_msg').textContent='המייל או הסיסמה לא נכונים';boot();}
+async function signup(){const e=val('l_e'),pw=document.getElementById('l_p').value;if(!e||pw.length<8)return document.getElementById('l_msg').textContent='מלאי מייל וסיסמה (לפחות 8 תווים)';
+  const {data,error}=await sb.auth.signUp({email:e,password:pw,options:{emailRedirectTo:location.href.split('?')[0]}});
+  if(error)return document.getElementById('l_msg').textContent=error.message;
+  if(!data.session)return document.getElementById('l_msg').textContent='נשלח מייל אישור. אחרי האישור חוזרים לכאן ונכנסים.';boot();}
+async function resetPw(){const e=val('l_e');if(!e)return document.getElementById('l_msg').textContent='כתבי קודם את המייל';await sb.auth.resetPasswordForEmail(e,{redirectTo:location.href.split('?')[0]+'?reset=1'});document.getElementById('l_msg').textContent='נשלח מייל לאיפוס סיסמה';}
+async function logout(){if(!confirm('להתנתק?'))return;await flush();await sb.auth.signOut();await kvSet('cache',null);S={projects:[],studio:{}};viewLogin();}
+
+/* ---------- boot ---------- */
+async function boot(){
+  await openIDB();
+  if(!CLOUD){const st=await Local.loadAll();S={projects:(st.projects||[]).map(fix),studio:st.studio||{}};render();return;}
+  if(!await Cloud.init())return viewLogin();
+  const {data:{user}}=await sb.auth.getUser();curEmail=user&&user.email;userId=user&&user.id;
+  if(location.search.includes('reset=1')){const pw=prompt('סיסמה חדשה (לפחות 8 תווים):');if(pw&&pw.length>=8){await sb.auth.updateUser({password:pw});toast('הסיסמה עודכנה');}history.replaceState(null,'',location.pathname);}
+  const cache=await kvGet('cache');
+  if(cache&&cache.projects){S={projects:cache.projects.map(fix),studio:cache.studio||{}};(cache.dirty||[]).forEach(id=>dirty.add(id));studioDirty=!!cache.studioDirty;render();}
+  try{const st=await Cloud.loadAll();
+    const local=new Map(S.projects.map(p=>[p.id,p]));
+    S.projects=st.projects.map(p=>dirty.has(p.id)&&local.get(p.id)?local.get(p.id):fix(p));
+    for(const id of dirty)if(!S.projects.find(p=>p.id===id)&&local.get(id))S.projects.unshift(local.get(id));
+    S.studio=studioDirty?S.studio:st.studio;
+    FB=await Cloud.feedback();setSync('ok');}catch(e){console.warn(e);setSync('err');}
+  render();flush();
+  setInterval(async()=>{try{FB=await Cloud.feedback();if(route.v==='prio')render();}catch(e){}},120000);
 }
-const b64=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b);});
-async function exportBackup(){toast('מכין גיבוי…');const files={};for(const k of await fileKeys()){files[k]=await b64(await fileGet(k));}
-  S.settings.lastBackup=Date.now();save();
-  const blob=new Blob([JSON.stringify({app:'hadas-studio',v:1,at:Date.now(),state:S,files})],{type:'application/json'});
-  const name=`גיבוי-סטודיו-${new Date().toISOString().slice(0,10)}.json`;
-  const file=new File([blob],name,{type:'application/json'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});closeSheet();return;}catch(e){if(e.name==='AbortError')return;}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();closeSheet();}
-async function importBackup(){const [f]=await pickFiles('application/json,.json');if(!f)return;
-  try{const d=JSON.parse(await f.text());if(d.app!=='hadas-studio')throw 0;
-    if(!confirm('השחזור יחליף את כל המידע שיש עכשיו בטלפון. להמשיך?'))return;
-    for(const k of await fileKeys())await fileDel(k);
-    for(const [k,u] of Object.entries(d.files||{})){const b=await (await fetch(u)).blob();await fileSet(k,b);}
-    S=d.state;await kvSet('state',S);closeSheet();go({v:'prio'});toast('הגיבוי שוחזר');
-  }catch(e){alert('הקובץ לא נראה כמו גיבוי של האפליקציה');}}
-
-/* ============ boot ============ */
-(async()=>{await openDB();const st=await kvGet('state');if(st)S=st;S.settings=S.settings||{};
-  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
-  render();
-  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-})();
+boot();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
