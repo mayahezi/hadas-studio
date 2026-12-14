@@ -1,0 +1,12 @@
+# --- auto-backup: skip temporary / rebuildable files ---
+node_modules/
+dist/
+.cache/
+frames/
+*frames/
+heroprev/
+work/
+עבודה/
+*.tmp
+Thumbs.db
+desktop.ini
